@@ -143,7 +143,68 @@
 <footer class="py-12 text-center text-gray-700 text-xs uppercase tracking-widest border-t border-white/5">
     © 2026 — Romain Fert • Tous droits réservés
 </footer>
+<script>
+const FEEDS = [
+    { nom: "CERT-FR",  url: "https://www.cert.ssi.gouv.fr/feed/",                 icone: "fa-shield-alt" },
+    { nom: "LeMagIT",  url: "https://www.lemagit.fr/rss/ContentSyndication.xml",  icone: "fa-network-wired" },
+    { nom: "Korben",   url: "https://korben.info/feed",                           icone: "fa-microchip" },
+    { nom: "ZATAZ",    url: "https://www.zataz.com/feed/",                        icone: "fa-user-secret" }
+];
+const ARTICLES_PAR_FLUX = 3;
 
+function echapper(texte) {
+    const d = document.createElement("div");
+    d.textContent = texte || "";
+    return d.innerHTML;
+}
+
+function resume(html) {
+    const d = document.createElement("div");
+    d.innerHTML = html || "";
+    const t = (d.textContent || "").trim();
+    return t.length > 180 ? t.slice(0, 180) + "…" : t;
+}
+
+async function chargerFlux(flux) {
+    const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(flux.url));
+    const data = await r.json();
+    if (data.status !== "ok") throw new Error(flux.nom);
+    return data.items.slice(0, ARTICLES_PAR_FLUX).map(i => ({ ...i, source: flux.nom, icone: flux.icone }));
+}
+
+async function afficherRSS() {
+    const conteneur = document.getElementById("rss-articles");
+    if (!conteneur) return;
+
+    const resultats = await Promise.allSettled(FEEDS.map(chargerFlux));
+    const articles = resultats
+        .filter(r => r.status === "fulfilled")
+        .flatMap(r => r.value)
+        .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+
+    if (articles.length === 0) {
+        conteneur.innerHTML = '<p class="text-gray-400">Impossible de charger les flux pour le moment.</p>';
+        return;
+    }
+
+    conteneur.innerHTML = articles.map(a => `
+        <a href="${a.link}" target="_blank" rel="noopener" class="glass-card no-tilt rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-emerald-500 text-2xl"><i class="fas ${a.icone}"></i></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gray-400">${echapper(a.source)} • ${new Date(a.pubDate.replace(" ", "T")).toLocaleDateString("fr-FR")}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3 tracking-tight">${echapper(a.title)}</h3>
+                <p class="text-gray-400 text-sm mb-6">${echapper(resume(a.description))}</p>
+            </div>
+            <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
+                Lire l'article <i class="fas fa-external-link-alt ml-2 text-[10px]"></i>
+            </div>
+        </a>`).join("");
+}
+
+document.addEventListener("DOMContentLoaded", afficherRSS);
+</script>
 <script src="script.js"></script>
 </body>
 </html>

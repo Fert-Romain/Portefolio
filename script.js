@@ -1,90 +1,71 @@
-// GESTION DU THÈME (SOMBRE / CLAIR)
+// THÈME (SOMBRE / CLAIR)
 const toggle = document.getElementById("darkToggle");
 const htmlElement = document.documentElement;
 function updateThemeUI() {
-    if (htmlElement.classList.contains("dark")) {
-        if (toggle) toggle.innerHTML = '<i class="fas fa-sun text-yellow-400"></i>';
-        localStorage.setItem("theme", "dark");
-    } else {
-        if (toggle) toggle.innerHTML = '<i class="fas fa-moon text-emerald-400"></i>';
-        localStorage.setItem("theme", "light");
+    const dark = htmlElement.classList.contains("dark");
+    if (toggle) {
+        toggle.innerHTML = dark
+            ? '<i class="fas fa-sun text-yellow-400"></i>'
+            : '<i class="fas fa-moon text-emerald-400"></i>';
     }
+    localStorage.setItem("theme", dark ? "dark" : "light");
 }
-if (localStorage.getItem("theme") === "dark" ||
-    (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    htmlElement.classList.add("dark");
-} else {
-    htmlElement.classList.remove("dark");
-}
+const savedTheme = localStorage.getItem("theme");
+htmlElement.classList.toggle("dark",
+    savedTheme === "dark" || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches));
 updateThemeUI();
 
 // MENU MOBILE (BURGER)
 const mobileMenuBtn = document.getElementById("mobileMenu");
 const navLinks = document.getElementById("navLinks");
 if (mobileMenuBtn && navLinks) {
-    mobileMenuBtn.addEventListener("click", () => {
-        navLinks.classList.toggle("hidden");
-        navLinks.classList.toggle("flex");
-        mobileMenuBtn.innerHTML = navLinks.classList.contains("hidden") ? "☰" : "✕";
-    });
+    const setMenu = (open) => {
+        navLinks.classList.toggle("hidden", !open);
+        navLinks.classList.toggle("flex", open);
+        mobileMenuBtn.textContent = open ? "✕" : "☰";
+    };
+    mobileMenuBtn.addEventListener("click", () => setMenu(navLinks.classList.contains("hidden")));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
 }
 
 // EFFET DE SCROLL SUR LA NAVBAR
 window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
-    if (window.scrollY > 50) {
-        nav.classList.add('py-3', 'shadow-2xl');
-        nav.classList.remove('py-5');
-    } else {
-        nav.classList.add('py-5');
-        nav.classList.remove('py-3', 'shadow-2xl');
-    }
-});
+    if (!nav) return;
+    const scrolled = window.scrollY > 50;
+    nav.classList.toggle('py-3', scrolled);
+    nav.classList.toggle('shadow-2xl', scrolled);
+    nav.classList.toggle('py-5', !scrolled);
+}, { passive: true });
 
-// GESTION DU LIEN ACTIF DANS LA NAV
+// LIEN ACTIF DANS LA NAV
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
 function updateActiveNavLink() {
-    const currentHash = window.location.hash;
-
     document.querySelectorAll(".nav-link").forEach(link => {
-        const href = link.getAttribute("href");
-        const [hrefPage, hrefHash] = href.split("#");
-        const linkPage = hrefPage || currentPage;
-        const linkHash = hrefHash ? "#" + hrefHash : "";
-        const isActive = (linkPage === currentPage) && (linkHash === currentHash);
-
-        if (isActive) {
-            link.classList.add("text-emerald-400");
-            link.classList.remove("hover:text-emerald-400");
-        } else {
-            link.classList.remove("text-emerald-400");
-            if (!link.classList.contains("hover:text-emerald-400")) {
-                link.classList.add("hover:text-emerald-400");
-            }
-        }
+        const [hrefPage, hrefHash] = link.getAttribute("href").split("#");
+        const isActive = (hrefPage || currentPage) === currentPage
+            && (hrefHash ? "#" + hrefHash : "") === window.location.hash;
+        link.classList.toggle("text-emerald-400", isActive);
+        link.classList.toggle("hover:text-emerald-400", !isActive);
     });
 }
-
 updateActiveNavLink();
 window.addEventListener("hashchange", updateActiveNavLink);
 
-// ===================================================
 // ANIMATIONS : entrée, apparition, cartes 3D, parallaxe
-// ===================================================
 (function () {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return; // respecte le réglage "réduire les animations"
+    // respecte le réglage "réduire les animations"
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // 1) Entrée de la page : photo, titre, texte, boutons arrivent l'un après l'autre
+    // 1) Entrée de la page
     document.querySelectorAll('h1, h1 + p, .min-h-screen > .group, .min-h-screen > .flex')
         .forEach((el, i) => {
             el.classList.add('hero-in');
             el.style.setProperty('--d', (i * 0.12) + 's');
         });
 
-    // 2) Apparition des cartes, titres de section et étapes de la timeline au défilement
+    // 2) Apparition au défilement
     const targets = [...document.querySelectorAll('.glass-card, section h2, .timeline-item')]
         .filter(el => !el.closest('nav') && !el.closest('.min-h-screen'));
 
@@ -101,13 +82,13 @@ window.addEventListener("hashchange", updateActiveNavLink);
 
         targets.forEach(el => {
             const index = [...el.parentElement.children].indexOf(el);
-            el.style.transitionDelay = Math.min(index, 5) * 90 + 'ms'; // petit décalage entre cartes voisines
+            el.style.transitionDelay = Math.min(index, 5) * 90 + 'ms';
             el.classList.add('reveal');
             io.observe(el);
         });
     }
 
-    // 3) Cartes inclinables en 3D qui suivent la souris (ordinateur uniquement)
+    // 3) Cartes 3D (souris uniquement)
     document.querySelectorAll('.glass-card').forEach(card => {
         if (card.closest('nav')) return;
         if (!fine || card.classList.contains('rounded-full') || card.querySelector('embed, form')) {
@@ -118,7 +99,7 @@ window.addEventListener("hashchange", updateActiveNavLink);
             const r = card.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width;
             const y = (e.clientY - r.top) / r.height;
-            const max = r.width > 700 ? 2.5 : 8; // grandes cartes : inclinaison réduite
+            const max = r.width > 700 ? 2.5 : 8;
             card.style.setProperty('--ry', ((x - 0.5) * 2 * max) + 'deg');
             card.style.setProperty('--rx', ((0.5 - y) * 2 * max) + 'deg');
             card.style.setProperty('--mx', (x * 100) + '%');
@@ -130,7 +111,7 @@ window.addEventListener("hashchange", updateActiveNavLink);
         });
     });
 
-    // 4) Barre de progression + parallaxe des halos de l'accueil
+    // 4) Barre de progression + parallaxe des halos
     const bar = document.createElement('div');
     bar.id = 'scrollBar';
     document.body.appendChild(bar);

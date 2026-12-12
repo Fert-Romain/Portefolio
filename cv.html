@@ -4,91 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon CV | Romain Fert</title>
-    
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #030712; color: #d1d5db; }
-        .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
-        .text-gradient { background: linear-gradient(135deg, #10b981, #34d399, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    </style>
 </head>
 <body class="pt-24">
 
-<nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-6 md:px-12">
-    <div class="flex justify-between items-center">
-        <div class="flex items-center gap-2">
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-4 sm:px-6 md:px-12">
+        <div class="flex justify-between items-center gap-3">
             <a href="index.html" class="flex items-center gap-2">
-                <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
-                <span class="text-white font-extrabold text-2xl tracking-tighter uppercase italic">Romain Fert</span>
+                <div class="w-10 h-10 shrink-0 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
+                <span class="text-white font-extrabold text-lg sm:text-2xl tracking-tighter uppercase italic">Romain Fert</span>
             </a>
+            <div class="hidden xl:flex gap-8 text-base font-bold text-gray-300 uppercase tracking-widest">
+                <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
+                <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
+                <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
+                <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
+                <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
+                <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="index.html#contact" class="hidden sm:inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">Contact</a>
+                <button id="mobileMenu" type="button" aria-label="Menu" class="xl:hidden text-white text-2xl p-2">☰</button>
+            </div>
         </div>
-
-        <!-- Liens desktop (cachés sur mobile) -->
-<div class="hidden md:flex gap-10 text-base font-bold text-gray-300 uppercase tracking-widest">
-    <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-    <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-    <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-    <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-    <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-    <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-</div>
-
-        
-
-        <div class="flex items-center gap-4">
-            <a href="index.html#contact" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">
-                Contact
-            </a>
-            <!-- Bouton burger (visible uniquement sur mobile) -->
-            <button id="mobileMenu" class="md:hidden text-white text-2xl focus:outline-none">☰</button>
+        <div id="navLinks" class="hidden flex-col gap-4 mt-4 max-h-[70vh] overflow-y-auto text-base font-bold text-gray-300 uppercase tracking-widest xl:hidden">
+            <a href="index.html#about" class="nav-link hover:text-emerald-400">À propos</a>
+            <a href="index.html#skills" class="nav-link hover:text-emerald-400">Compétences</a>
+            <a href="projets.html" class="nav-link hover:text-emerald-400">Projets</a>
+            <a href="veille.html" class="nav-link hover:text-emerald-400">Veille</a>
+            <a href="cv.html" class="nav-link hover:text-emerald-400">Mon CV</a>
+            <a href="index.html#contact" class="nav-link hover:text-emerald-400">Contact</a>
         </div>
-    </div>
+    </nav>
 
-    <!-- Menu mobile (caché par défaut) -->
-<div id="navLinks" class="hidden flex-col gap-4 mt-4 text-base font-bold text-gray-300 uppercase tracking-widest md:hidden">
-    <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-    <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-    <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-    <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-    <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-    <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-</div>
-</nav>
-
-    <main class="max-w-5xl mx-auto px-6 py-12">
-        <div class="text-center mb-16">
-            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 uppercase italic tracking-tighter">
-                Mon <span class="text-gradient">Curriculum Vitae</span>
-            </h1>
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 uppercase italic tracking-tighter">Mon <span class="text-gradient">Curriculum Vitae</span></h1>
             <p class="text-gray-400 italic">Consultez mon parcours académique et professionnel ou téléchargez le document officiel.</p>
         </div>
 
-        <div class="glass-card p-2 md:p-6 rounded-[2.5rem] flex flex-col items-center mb-16">
-            <div class="w-full h-[600px] md:h-[1000px] bg-white/5 rounded-3xl mb-8 overflow-hidden border border-white/10 shadow-2xl relative">
-                <embed 
-                    src="CV Français Simple Moderne Bleu (1).pdf" 
-                    type="application/pdf" 
-                    width="100%" 
-                    height="100%" 
-                    class="rounded-2xl"
-                />
-                
-                <div class="absolute inset-0 flex flex-col items-center justify-center -z-10 text-center px-6">
-                    <i class="fas fa-file-pdf text-5xl text-gray-700 mb-4"></i>
-                    <p class="text-gray-500 italic text-sm">Si l'aperçu ne s'affiche pas, utilisez le bouton ci-dessous pour le télécharger.</p>
-                </div>
+        <div class="glass-card p-4 md:p-6 rounded-[2.5rem] flex flex-col items-center gap-4 mb-16">
+            <!-- Aperçu : ordinateur et tablette seulement, les téléphones affichent mal les PDF intégrés -->
+            <div class="hidden md:block w-full h-[1000px] rounded-3xl overflow-hidden border border-white/10">
+                <embed src="CV Français Simple Moderne Bleu (1).pdf" type="application/pdf" width="100%" height="100%">
             </div>
-            
-            <a href="CV Français Simple Moderne Bleu (1).pdf" download class="group relative inline-flex items-center gap-4 bg-emerald-600 hover:bg-emerald-500 text-white px-12 py-5 rounded-2xl font-bold transition-all duration-300 shadow-xl shadow-emerald-900/40 overflow-hidden">
-                <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-                <i class="fas fa-download text-xl animate-bounce"></i>
-                <span class="uppercase tracking-widest text-sm">Télécharger en format PDF</span>
+
+            <a href="CV Français Simple Moderne Bleu (1).pdf" target="_blank" rel="noopener" class="w-full sm:w-auto text-center bg-white/5 text-white border border-white/10 px-8 py-4 rounded-2xl font-bold">
+                <i class="fas fa-eye mr-2"></i> Ouvrir le CV
+            </a>
+            <a href="CV Français Simple Moderne Bleu (1).pdf" download class="w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-2xl font-bold transition shadow-xl shadow-emerald-900/40">
+                <i class="fas fa-download mr-2"></i> Télécharger en PDF
             </a>
         </div>
 
@@ -96,7 +63,7 @@
             <div class="glass-card p-6 rounded-2xl text-center">
                 <div class="text-emerald-500 mb-3 text-2xl"><i class="fas fa-graduation-cap"></i></div>
                 <h3 class="text-white font-bold uppercase text-xs mb-1">Dernier Diplôme</h3>
-                <p class="text-gray-400 text-sm">Bac RISC (Réseau informatique, système communiquant</p>
+                <p class="text-gray-400 text-sm">Bac Pro RISC (Réseaux Informatiques et Systèmes Communicants)</p>
             </div>
             <div class="glass-card p-6 rounded-2xl text-center">
                 <div class="text-blue-500 mb-3 text-2xl"><i class="fas fa-briefcase"></i></div>
@@ -117,7 +84,7 @@
         </div>
     </main>
 
-    <footer class="py-12 text-center text-gray-700 text-[10px] uppercase tracking-[0.3em] mt-12 border-t border-white/5">
+    <footer class="py-12 px-6 text-center text-gray-700 text-[10px] uppercase tracking-[0.3em] mt-12 border-t border-white/5">
         © 2026 — Romain Fert • Tous droits réservés
     </footer>
 

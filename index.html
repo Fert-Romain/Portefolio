@@ -4,67 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Romain Fert | Expertise Infrastructure & Systèmes</title>
-    
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
     <link rel="stylesheet" href="style.css">
-
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #030712; }
-        .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
-        .glass-card:hover { border-color: rgba(16, 185, 129, 0.4); transform: translateY(-4px); }
-        .text-gradient { background: linear-gradient(135deg, #10b981, #34d399, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .timeline-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 18px; height: 18px; background: #10b981; border-radius: 50%; border: 4px solid #030712; }
+        .timeline-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 4px solid; }
+        section[id] { scroll-margin-top: 80px; }
     </style>
 </head>
 <body class="text-gray-300">
 
-<nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-6 md:px-12">
-    <div class="flex justify-between items-center">
-        <div class="flex items-center gap-2">
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-4 sm:px-6 md:px-12">
+        <div class="flex justify-between items-center gap-3">
             <a href="index.html" class="flex items-center gap-2">
-                <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
-                <span class="text-white font-extrabold text-2xl tracking-tighter uppercase italic">Romain Fert</span>
+                <div class="w-10 h-10 shrink-0 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
+                <span class="text-white font-extrabold text-lg sm:text-2xl tracking-tighter uppercase italic">Romain Fert</span>
             </a>
+
+            <div class="hidden xl:flex gap-8 text-base font-bold text-gray-300 uppercase tracking-widest">
+                <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
+                <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
+                <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
+                <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
+                <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
+                <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="index.html#contact" class="hidden sm:inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">Contact</a>
+                <button id="mobileMenu" type="button" aria-label="Menu" class="xl:hidden text-white text-2xl p-2">☰</button>
+            </div>
         </div>
 
-        <!-- Liens desktop (cachés sur mobile) -->
-<div class="hidden md:flex gap-10 text-base font-bold text-gray-300 uppercase tracking-widest">
-    <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-    <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-    <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-    <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-    <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-    <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-</div>
-
-        <div class="flex items-center gap-4">
-            <a href="index.html#contact" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">
-                Contact
-            </a>
-            <!-- Bouton burger (visible uniquement sur mobile) -->
-            <button id="mobileMenu" class="md:hidden text-white text-2xl focus:outline-none">☰</button>
+        <div id="navLinks" class="hidden flex-col gap-4 mt-4 max-h-[70vh] overflow-y-auto text-base font-bold text-gray-300 uppercase tracking-widest xl:hidden">
+            <a href="index.html#about" class="nav-link hover:text-emerald-400">À propos</a>
+            <a href="index.html#skills" class="nav-link hover:text-emerald-400">Compétences</a>
+            <a href="projets.html" class="nav-link hover:text-emerald-400">Projets</a>
+            <a href="veille.html" class="nav-link hover:text-emerald-400">Veille</a>
+            <a href="cv.html" class="nav-link hover:text-emerald-400">Mon CV</a>
+            <a href="index.html#contact" class="nav-link hover:text-emerald-400">Contact</a>
         </div>
-    </div>
-
-    <!-- Menu mobile (caché par défaut) -->
-<div id="navLinks" class="hidden flex-col gap-4 mt-4 text-base font-bold text-gray-300 uppercase tracking-widest md:hidden">
-    <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-    <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-    <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-    <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-    <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-    <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-</div>
-</nav>
+    </nav>
 
     <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
         <div class="absolute top-1/4 -left-20 w-96 h-96 bg-emerald-600/20 blur-[120px] rounded-full"></div>
         <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full"></div>
-        
+
         <div class="relative mb-8 group">
             <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
             <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-white/10 glass-card">
@@ -73,12 +58,8 @@
             <div class="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 border-4 border-[#030712] rounded-full"></div>
         </div>
 
-        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight uppercase italic">
-            Romain <span class="text-gradient">Fert</span>
-        </h1>
-        <p class="max-w-2xl text-gray-400 text-lg md:text-xl mb-10 leading-relaxed italic">
-            "Administrer le présent, sécuriser le futur."
-        </p>
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight uppercase italic">Romain <span class="text-gradient">Fert</span></h1>
+        <p class="max-w-2xl text-gray-400 text-lg md:text-xl mb-10 leading-relaxed italic">"Administrer le présent, sécuriser le futur."</p>
         <div class="flex flex-col sm:flex-row gap-4">
             <a href="projets.html" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition shadow-lg shadow-emerald-900/20">Voir mes projets</a>
             <a href="#about" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl font-bold transition">En savoir plus</a>
@@ -86,11 +67,9 @@
     </section>
 
     <section id="about" class="py-24 max-w-6xl mx-auto px-6">
-        <div class="glass-card p-10 rounded-[2.5rem] border-emerald-500/10 text-left">
+        <div class="glass-card p-6 sm:p-10 rounded-[2.5rem] text-left">
             <h2 class="text-3xl font-bold text-white mb-6 uppercase italic"><span class="text-emerald-500">#</span> À propos de moi</h2>
-            <p class="text-gray-400 leading-relaxed text-lg">
-                Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) a My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.
-            </p>
+            <p class="text-gray-400 leading-relaxed text-lg">Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
         </div>
     </section>
 
@@ -107,7 +86,7 @@
                 <ul class="space-y-3 text-sm text-gray-400">
                     <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Windows Server (AD, DNS, DHCP)</li>
                     <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Administration Linux (Debian, Ubuntu)</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Virtualisation (VMWare, VirtualBox)</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Virtualisation (VMware, VirtualBox)</li>
                     <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Déploiement PXE / WDS</li>
                 </ul>
             </div>
@@ -140,15 +119,15 @@
 
     <section id="entreprises" class="py-24 max-w-6xl mx-auto px-6 text-left">
         <h2 class="text-3xl font-bold text-white mb-16 uppercase italic"><span class="text-emerald-500">#</span> Parcours Professionnel</h2>
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div class="glass-card p-8 rounded-3xl border-l-4 border-l-emerald-500">
-                <img src="securinfor-logo.webp" alt="SecurInfor" class="h-12 mb-6">
+                <img src="securinfor-logo.webp" alt="SecurInfor" class="h-12 w-auto mb-6">
                 <h3 class="text-xl font-bold text-white uppercase italic">SecurInfor (2025 - 2027)</h3>
                 <p class="text-emerald-500 font-medium mb-4">Apprenti Technicien Helpdesk N1</p>
                 <p class="text-gray-400 text-sm">Support technique, gestion des incidents, déploiement de postes informatiques.</p>
-                
+            </div>
             <div class="glass-card p-8 rounded-3xl border-l-4 border-l-emerald-500">
-                <img src="Logo-ratp.png" alt="RATP" class="h-12 mb-6">
+                <img src="Logo-ratp.png" alt="RATP" class="h-12 w-auto mb-6">
                 <h3 class="text-xl font-bold text-white uppercase italic">RATP (2023 - 2025)</h3>
                 <p class="text-emerald-500 font-medium mb-4">Apprenti Maintenance Informatique</p>
                 <p class="text-gray-400 text-sm">Maintenance électronique et informatique sur le réseau RER B.</p>
@@ -156,42 +135,34 @@
         </div>
     </section>
 
-        <section id="timeline" class="py-24 max-w-4xl mx-auto px-6 text-left">
+    <section id="timeline" class="py-24 max-w-4xl mx-auto px-6 text-left">
         <h2 class="text-3xl font-bold text-white mb-16 uppercase italic text-center">Mon Parcours <span class="text-emerald-500">Scolaire</span></h2>
         <div class="border-l-2 border-emerald-500/30 ml-4 space-y-12">
             <div class="relative pl-10 timeline-item">
                 <span class="text-emerald-500 font-bold text-sm uppercase">2025 - 2027</span>
                 <h3 class="text-xl font-bold text-white uppercase">BTS SIO Option SISR</h3>
-                <p class="text-gray-500 italic">école My-Digital-School</p>
+                <p class="text-gray-500 italic">École My-Digital-School</p>
             </div>
             <div class="relative pl-10 timeline-item">
                 <span class="text-emerald-500 font-bold text-sm uppercase">2023 - 2025</span>
-                <h3 class="text-xl font-bold text-white uppercase">BAC PRO RISC (Réseaux Informatique et Systèmes Communicants)</h3>
-                <p class="text-gray-500 italic">CFA Utec Emerainville. Mention Bien.</p>
+                <h3 class="text-xl font-bold text-white uppercase">BAC PRO RISC (Réseaux Informatiques et Systèmes Communicants)</h3>
+                <p class="text-gray-500 italic">CFA Utec Émerainville. Mention Bien.</p>
             </div>
         </div>
     </section>
 
     <section id="reseaux" class="py-24 max-w-4xl mx-auto px-6">
-        <h2 class="text-3xl font-bold text-white mb-12 flex items-center gap-4 italic uppercase justify-center">
-             Mes Réseaux <span class="text-emerald-500">Professionnels</span>
-        </h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-12 italic uppercase text-center">Mes Réseaux <span class="text-emerald-500">Professionnels</span></h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <a href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" 
-               class="glass-card p-6 rounded-2xl flex items-center gap-6 hover:bg-emerald-500/10 transition group">
-                <div class="text-4xl text-[#0077b5] group-hover:scale-110 transition-transform">
-                    <i class="fab fa-linkedin"></i>
-                </div>
+            <a href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener" class="glass-card p-6 rounded-2xl flex items-center gap-6 hover:bg-emerald-500/10 transition group">
+                <div class="text-4xl text-[#0077b5] group-hover:scale-110 transition-transform"><i class="fab fa-linkedin"></i></div>
                 <div class="text-left">
                     <h3 class="text-white font-bold uppercase tracking-wider">LinkedIn</h3>
                     <p class="text-gray-500 text-xs italic">Profil professionnel & réseau</p>
                 </div>
             </a>
-            <a href="https://github.com/Romain-Fert" target="_blank" 
-               class="glass-card p-6 rounded-2xl flex items-center gap-6 hover:bg-emerald-500/10 transition group">
-                <div class="text-4xl text-white group-hover:scale-110 transition-transform">
-                    <i class="fab fa-github"></i>
-                </div>
+            <a href="https://github.com/Romain-Fert" target="_blank" rel="noopener" class="glass-card p-6 rounded-2xl flex items-center gap-6 hover:bg-emerald-500/10 transition group">
+                <div class="text-4xl text-white group-hover:scale-110 transition-transform"><i class="fab fa-github"></i></div>
                 <div class="text-left">
                     <h3 class="text-white font-bold uppercase tracking-wider">GitHub</h3>
                     <p class="text-gray-500 text-xs italic">Dépôts de projets & code source</p>
@@ -205,12 +176,11 @@
             <h2 class="text-3xl font-bold text-white mb-4 uppercase italic">Me <span class="text-emerald-500">Contacter</span></h2>
             <p class="text-gray-400 italic">Une question ou une opportunité ? Parlons-en.</p>
         </div>
-
-        <div class="glass-card p-8 md:p-12 rounded-[2.5rem]">
+        <div class="glass-card p-6 sm:p-8 md:p-12 rounded-[2.5rem]">
             <form action="https://formspree.io/f/meerygpw" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input type="text" name="name" placeholder="Nom complet" required class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:border-emerald-500 outline-none transition">
-                <input type="email" name="email" placeholder="Email" required class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:border-emerald-500 outline-none transition">
-                <textarea name="message" rows="5" placeholder="Votre message..." required class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white md:col-span-2 focus:border-emerald-500 outline-none transition resize-none"></textarea>
+                <input type="text" name="name" placeholder="Nom complet" required class="w-full min-w-0 border rounded-2xl px-6 py-4 outline-none transition focus:border-emerald-500">
+                <input type="email" name="email" placeholder="Email" required class="w-full min-w-0 border rounded-2xl px-6 py-4 outline-none transition focus:border-emerald-500">
+                <textarea name="message" rows="5" placeholder="Votre message..." required class="w-full border rounded-2xl px-6 py-4 md:col-span-2 outline-none transition resize-none focus:border-emerald-500"></textarea>
                 <button type="submit" class="md:col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-5 rounded-2xl transition flex items-center justify-center gap-3 shadow-lg shadow-emerald-900/20">
                     <span>Envoyer le message</span> <i class="fas fa-paper-plane"></i>
                 </button>
@@ -218,7 +188,7 @@
         </div>
     </section>
 
-    <footer class="py-12 text-center text-gray-600 text-xs uppercase tracking-[0.3em]">
+    <footer class="py-12 px-6 text-center text-gray-600 text-xs uppercase tracking-[0.3em]">
         © 2026 — Romain Fert • Portfolio Professionnel SISR
     </footer>
 

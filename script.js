@@ -138,7 +138,8 @@ if (disc) {
     // Les projets viennent du tableau des départs, écrit dans la page
     const P = [...document.querySelectorAll('#board a')].map((a, i) => ({
         href: a.getAttribute('href'), w: a.dataset.w, n: a.querySelector('b').textContent, t: a.querySelector('em').textContent,
-        d: a.querySelector('span').textContent, ...PAL[i % PAL.length], ...BEATS[i % BEATS.length]
+        d: a.querySelector('span').textContent, audio: a.dataset.audio, track: a.dataset.track,
+        start: +a.dataset.start || 0, len: +a.dataset.len || 60, ...PAL[i % PAL.length], ...BEATS[i % BEATS.length]
     }));
 
     const label = p => {
@@ -171,6 +172,7 @@ if (disc) {
     const crate = $('#crate'), info = $('#info'); let cur = 0;
     const show = p => {
         info.querySelector('small').textContent = p.t; info.querySelector('h3').textContent = p.n; info.querySelector('p').textContent = p.d;
+        info.querySelector('.trk').textContent = p.track ? '♪ ' + p.track : '';
         const a = info.querySelector('a'); a.href = p.href; a.firstChild.textContent = (p.t == 'PDF' ? 'Ouvrir le PDF' : 'Voir le site') + ' ';
     };
     P.forEach((p, i) => {
@@ -179,12 +181,12 @@ if (disc) {
         b.addEventListener('click', () => {
             cur = i; [...crate.children].forEach(o => o.setAttribute('aria-pressed', o == b)); show(p);
             const arm = $('#arm'); arm.style.transform = 'rotate(-12deg)';
-            setTimeout(() => { label(p); arm.style.transform = ''; }, still ? 0 : 450); loopBuf = null;
+            setTimeout(() => { label(p); arm.style.transform = ''; }, still ? 0 : 450); prepare();
         });
     });
 
     // Son : une boucle synthétisée, lue à la vitesse du disque
-    let ac, node, loopBuf, pos = 0, rate = still ? 0 : 1, ang = 0, drag = null, acc = 0, key = 0, sound = false, seen = false, lt = 0;
+    let pending = false, ac, node, loopBuf, pos = 0, rate = still ? 0 : 1, ang = 0, drag = null, acc = 0, key = 0, sound = false, seen = false, lt = 0;
     const beat = (p, sr) => {
         const s = 60 / p.bpm / 4, n = s * 32 * sr | 0, o = new Float32Array(n), put = (t, l, f) => { const a = t * sr | 0; for (let i = 0; i < l * sr && a + i < n; i++) o[a + i] += f(i / sr); };
         for (let b = 0; b < 2; b++) {
@@ -201,13 +203,34 @@ if (disc) {
         if (!ac) {
             ac = new AudioContext(); node = ac.createScriptProcessor(1024, 1, 1); let r = 0;
             node.onaudioprocess = e => {
-                const o = e.outputBuffer.getChannelData(0); if (!sound) { o.fill(0); return; }
+                const o = e.outputBuffer.getChannelData(0); if (!sound || (pending && !loopBuf)) { o.fill(0); return; }
                 loopBuf ??= beat(P[cur], ac.sampleRate); const n = loopBuf.length;
                 for (let i = 0; i < o.length; i++) { r += (rate - r) * .004; pos = ((pos + r) % n + n) % n; const k = pos | 0, f = pos - k; o[i] = (loopBuf[k] * (1 - f) + loopBuf[(k + 1) % n] * f) * .75 * Math.min(1, Math.abs(r) * 3); }
             };
-            node.connect(ac.destination);
+            node.connect(ac.destination); prepare();
         }
         ac.resume().catch(() => {});
+    };
+    // Vrai morceau : un extrait du MP3 indiqué dans data-audio, lu à la vitesse du disque
+    const tracks = new Map();
+    const loadTrack = p => {
+        if (!p.audio || !ac) return null;
+        if (!tracks.has(p.audio)) tracks.set(p.audio, fetch(p.audio)
+            .then(r => { if (!r.ok) throw new Error(p.audio); return r.arrayBuffer(); })
+            .then(b => ac.decodeAudioData(b))
+            .then(ab => {
+                const sr = ab.sampleRate, ch = ab.numberOfChannels, a = Math.min(ab.length - 1, p.start * sr | 0), n = Math.max(1, Math.min(ab.length - a, p.len * sr | 0)), o = new Float32Array(n);
+                for (let c = 0; c < ch; c++) { const d = ab.getChannelData(c); for (let i = 0; i < n; i++) o[i] += d[a + i] / ch; }
+                const f = Math.min(n >> 1, sr * .03 | 0); for (let i = 0; i < f; i++) { o[i] *= i / f; o[n - 1 - i] *= i / f; }
+                return o;
+            })
+            .catch(() => null)); // fichier absent : on garde le beat synthétisé
+        return tracks.get(p.audio);
+    };
+    const prepare = () => {
+        loopBuf = null; pos = 0; const i = cur, load = loadTrack(P[i]);
+        pending = !!load;
+        if (load) load.then(b => { if (i == cur) { pending = false; loopBuf = b; } });
     };
     const setSnd = v => { sound = v; const b = $('#snd'); b.setAttribute('aria-pressed', v); b.textContent = v ? 'Couper' : 'Son'; if (v) { try { audio(); } catch (e) {} } if (v && !seen) requestAnimationFrame(spin); };
     $('#snd').addEventListener('click', () => setSnd(!sound));
@@ -229,6 +252,7 @@ if (disc) {
     discObserver.observe(disc);
     document.addEventListener('visibilitychange', () => { if (document.hidden && sound) setSnd(false); });
 
+    if (P[0]) show(P[0]);
     fontsReady.then(() => { P.forEach(cover); if (P[0]) label(P[0]); });
 }
 }

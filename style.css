@@ -29,16 +29,20 @@ a{color:inherit;text-underline-offset:4px}
 
 /* Navigation */
 .top{position:sticky;top:0;z-index:50;background:#141217f5;border-bottom:3px solid var(--blue)}
-.top .wrap{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:16px;min-height:72px}
-.links{display:flex;gap:2px}
-.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:700;text-decoration:none;border-radius:3px}
-.links a:hover{background:#ffffff17}
-.links a[aria-current]{background:var(--yellow);color:var(--ink)}
-#mobileMenu{display:none;width:48px;height:48px;border:2px solid #ffffff55;border-radius:4px;background:none;color:#fff;font-size:22px;cursor:pointer}
-@media(max-width:1000px){
+.top .wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;min-height:72px}
+.links{position:relative;display:flex;gap:14px}
+.links::before{content:"";position:absolute;left:20px;right:20px;top:50%;height:6px;margin-top:-3px;background:var(--pink);border-radius:3px}
+.links a{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:2px solid #ffffff40;border-radius:999px;background:var(--ink);font-weight:700;text-decoration:none;transition:border-color .2s,transform .2s}
+.links a::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--pink)}
+.links a:hover{border-color:var(--pink);transform:translateY(-2px)}
+.links a[aria-current]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.links a[aria-current]::before{background:var(--ink)}
+#mobileMenu{display:none;margin-left:auto;width:48px;height:48px;border:2px solid #ffffff55;border-radius:4px;background:none;color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:920px){
   #mobileMenu{display:grid;place-items:center}
-  .links{display:none;position:absolute;left:-18px;right:-18px;top:100%;flex-direction:column;padding:10px 18px 18px;background:var(--ink);border-bottom:3px solid var(--blue)}
+  .links{display:none;position:absolute;left:-18px;right:-18px;top:100%;flex-direction:column;gap:10px;padding:14px 18px 18px;background:var(--ink);border-bottom:3px solid var(--blue)}
   .links.open{display:flex}
+  .links::before{left:43px;right:auto;top:28px;bottom:28px;width:6px;height:auto;margin:0}
 }
 
 /* Accueil : tunnel photo, graff et bombe */

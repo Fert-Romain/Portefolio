@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Romain Fert | Expertise Infrastructure & Systèmes</title>
-    <meta name="description" content="Portfolio de Romain Fert, apprenti technicien systèmes et réseaux en BTS SIO option SISR : parcours, compétences, projets, veille et contact.">
+    <meta name="description" content="Portfolio de Romain Fert, apprenti technicien systèmes et réseaux en BTS SIO SISR : projets, compétences, parcours, veille et contact.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Chango&family=Sedgwick+Ave+Display&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -29,35 +29,41 @@
 
     <main>
     <section class="hero" id="accueil">
-        <div class="wrap hero-in">
-            <div>
-                <h1>Romain Fert</h1>
-                <p class="role">Apprenti technicien systèmes et réseaux</p>
-                <p class="quote">« Administrer le présent, sécuriser le futur. »</p>
-                <div class="acts"><a class="btn" href="projets.html">Voir mes projets</a><a class="btn alt" href="cv.html">Consulter mon CV</a></div>
-                <ul class="facts">
-                    <li style="--c:#f28cb1"><b>Formation</b>BTS SIO option SISR, My-Digital-School</li>
-                    <li style="--c:#ffcd00"><b>Alternance</b>Technicien helpdesk N1 chez SecurInfor</li>
-                    <li style="--c:#1d35b5"><b>Localisation</b>Île-de-France</li>
-                </ul>
+        <img src="img/tunnel.jpg" alt="" fetchpriority="high">
+        <div class="scrim"></div>
+        <canvas id="piece" aria-hidden="true"></canvas>
+        <canvas id="paint" aria-label="Mur à taguer avec la souris ou le doigt"></canvas>
+        <div class="wrap">
+            <div class="low">
+                <div class="sign">
+                    <h1>Romain Fert</h1>
+                    <p class="role">Apprenti technicien systèmes et réseaux, BTS SIO option SISR</p>
+                    <q>Administrer le présent, sécuriser le futur.</q>
+                    <div class="acts"><a class="btn" href="projets.html">Voir mes projets</a><a class="btn ghost" href="#about">En savoir plus</a></div>
+                </div>
+                <div class="caps" role="group" aria-label="Bombes de peinture"><span>Tague le mur</span><button type="button" style="--c:#ff4438" aria-label="Rouge" aria-pressed="true"></button><button type="button" style="--c:#2747e0" aria-label="Bleu" aria-pressed="false"></button><button type="button" style="--c:#ffcd00" aria-label="Jaune" aria-pressed="false"></button><button type="button" id="wipe">Effacer</button></div>
             </div>
-            <figure class="me"><img src="1788853517431.png" alt="Portrait de Romain Fert"><figcaption><div><b>Romain Fert</b><span>BTS SIO SISR · 2025 – 2027</span></div></figcaption></figure>
         </div>
     </section>
 
-    <section id="about" class="sec alt about">
-        <div class="wrap">
-            <h2 class="head">À propos de moi</h2>
-            <p>Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
+    <section id="about" class="band concrete">
+        <svg class="drip" data-c="#141217" aria-hidden="true"></svg>
+        <div class="wrap about">
+            <figure class="polaroid" style="margin:0"><span class="tape"></span><img src="1788853517431.png" alt="Portrait de Romain Fert"><span>Romain</span></figure>
+            <div>
+                <h2>À propos de moi</h2>
+                <p>Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
+            </div>
         </div>
     </section>
 
-    <section id="parcours" class="sec">
+    <section id="parcours" class="band blue">
+        <svg class="drip" data-c="#141217" aria-hidden="true"></svg>
         <div class="wrap">
-            <h2 class="head">Mon parcours</h2>
-            <p class="lead">Ma formation et mon expérience en entreprise, station par station.</p>
+            <h2>Ma ligne</h2>
+            <p class="lead">Mon parcours scolaire et professionnel, station par station.</p>
             <div class="route">
-                <div class="row" style="--c:#f28cb1"><span class="rl"><i class="fas fa-graduation-cap"></i> École</span>
+                <div class="row" style="--c:#ff8fb4"><span class="rl"><i class="fas fa-graduation-cap"></i> École</span>
                     <ol>
                         <li><small>2023 – 2025</small><b>Bac Pro RISC</b>Réseaux Informatiques et Systèmes Communicants. CFA Utec Émerainville, mention Bien.</li>
                         <li class="now"><small>2025 – 2027</small><b>BTS SIO option SISR</b>École My-Digital-School</li>
@@ -73,43 +79,47 @@
         </div>
     </section>
 
-    <section id="skills" class="sec alt">
+    <section id="skills" class="tiles">
         <div class="wrap">
-            <h2 class="head">Mes compétences</h2>
+            <h2>Mes compétences</h2>
             <div class="lines">
-                <article class="ln" style="--c:#ffcd00"><header><span class="num"><i class="fas fa-server"></i></span><h3>Systèmes</h3></header>
+                <article class="ln" style="--c:#ffcd00"><header><span class="num"><i class="fas fa-server"></i></span><h3>Ligne Systèmes</h3></header>
                     <ol><li>Windows Server (AD, DNS, DHCP)</li><li>Administration Linux (Debian, Ubuntu)</li><li>Virtualisation (VMware, VirtualBox)</li><li>Déploiement PXE / WDS</li></ol></article>
-                <article class="ln" style="--c:#8fa0ff"><header><span class="num"><i class="fas fa-network-wired"></i></span><h3>Réseaux</h3></header>
+                <article class="ln" style="--c:#7d93ff"><header><span class="num"><i class="fas fa-network-wired"></i></span><h3>Ligne Réseaux</h3></header>
                     <ol><li>Configuration switchs et VLANs</li><li>Protocoles TCP/IP, routage</li><li>Cisco Packet Tracer</li><li>Monitoring et supervision (GLPI)</li></ol></article>
-                <article class="ln" style="--c:#f28cb1"><header><span class="num"><i class="fas fa-code"></i></span><h3>Web et outils</h3></header>
+                <article class="ln" style="--c:#ff8fb4"><header><span class="num"><i class="fas fa-code"></i></span><h3>Ligne Web et outils</h3></header>
                     <ol><li>HTML5 / CSS3 / Tailwind</li><li>JavaScript (DOM)</li><li>Gestion de version Git / GitHub</li><li>Suite Microsoft 365</li></ol></article>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="sec">
-        <div class="wrap contact">
+    <section id="contact" class="band contact">
+        <svg class="drip" data-c="#b3ac9f" aria-hidden="true"></svg>
+        <div class="wrap go">
             <div>
-                <h2 class="head">Contact</h2>
+                <h2>On prend le prochain métro ?</h2>
                 <p class="lead">Une question ou une opportunité ? Parlons-en.</p>
-                <div class="social" id="reseaux">
-                    <a href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>LinkedIn<small>Profil professionnel et réseau</small></span></a>
-                    <a href="https://github.com/Fert-Romain" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub<small>Dépôts de projets et code source</small></span></a>
+                <div class="stick" id="reseaux">
+                    <a class="st" href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>LinkedIn<small>Profil professionnel et réseau</small></span></a>
+                    <a class="st" href="https://github.com/Fert-Romain" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub<small>Dépôts de projets et code source</small></span></a>
                 </div>
             </div>
-            <div class="form">
+            <div class="ticket">
                 <h3>Me contacter</h3>
                 <form action="https://formspree.io/f/meerygpw" method="POST">
                     <label for="name">Nom complet<input id="name" type="text" name="name" autocomplete="name" required></label>
                     <label for="email">Email<input id="email" type="email" name="email" autocomplete="email" required></label>
                     <label for="message">Message<textarea id="message" name="message" rows="5" required></textarea></label>
-                    <button type="submit" class="btn">Envoyer le message <i class="fas fa-paper-plane"></i></button>
+                    <button type="submit" class="btn dark">Envoyer le message <i class="fas fa-paper-plane"></i></button>
                 </form>
             </div>
         </div>
     </section>
     </main>
-    <footer>© 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
+    <footer>
+        © 2026 — Romain Fert • Portfolio Professionnel SISR
+        <small>Photos : Hin Bong Yeung, Eric Krull, Mick Haupt, Alp Ancel et Max van den Oetelaar sur <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>

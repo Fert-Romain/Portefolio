@@ -170,6 +170,7 @@ footer small{display:block;margin-top:6px;font-size:13px;color:#958d9c}
 .board b{font-size:21px;color:var(--yellow)}
 .board em{grid-row:span 2;align-self:center;font-style:normal;font-weight:700;padding:4px 10px;border-radius:3px;background:#ffffff1a;color:#fff}
 .board span{color:#cfc7d6;font-size:16px}
+@media(max-width:600px){.board a{grid-template-columns:minmax(0,1fr);gap:6px}.board em{grid-row:auto;justify-self:start;font-size:14px}}
 
 /* Veille : affiches collées */
 .cat{margin-top:56px}

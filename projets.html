@@ -1,161 +1,76 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mes Projets | Romain Fert</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Mes projets | Romain Fert</title>
+    <meta name="description" content="Les projets de Romain Fert : serveur GLPI, serveur PXE, rapport RATP et sites web, présentés comme des vinyles à poser sur une platine.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Chango&family=Sedgwick+Ave+Display&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #030712; color: #d1d5db; }
-        .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
-        .glass-card:hover { border-color: rgba(16, 185, 129, 0.4); transform: translateY(-4px); }
-        .text-gradient { background: linear-gradient(135deg, #10b981, #34d399, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        /* Style de la bulle / bouton */
-        .btn-action { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
-        .glass-card:hover .btn-action { background: #10b981; color: white; border-color: #10b981; transform: scale(1.05); }
-    </style>
 </head>
-<body class="pt-24">
-
-<nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-6 md:px-12">
-    <div class="flex justify-between items-center">
-        <div class="flex items-center gap-2">
-            <a href="index.html" class="flex items-center gap-2">
-                <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
-                <span class="text-white font-extrabold text-2xl tracking-tighter uppercase italic">Romain Fert</span>
-            </a>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a href="index.html" class="logo" aria-label="Romain Fert, accueil"><b>RF</b><span>Romain Fert</span></a>
+            <nav class="links" id="navLinks" aria-label="Principal">
+            <a href="index.html#about">À propos</a>
+            <a href="index.html#skills">Compétences</a>
+            <a href="projets.html" aria-current="page">Projets</a>
+            <a href="veille.html">Veille</a>
+            <a href="cv.html">Mon CV</a>
+            <a href="index.html#contact">Contact</a>
+            </nav>
+            <button id="mobileMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
         </div>
+    </header>
 
-        <!-- Liens desktop (cachés sur mobile) -->
-<div class="hidden md:flex gap-10 text-base font-bold text-gray-300 uppercase tracking-widest">
-    <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-    <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-    <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-    <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-    <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-    <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-</div>
-
-        <div class="flex items-center gap-4">
-            <a href="index.html#contact" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">
-                Contact
-            </a>
-            <!-- Bouton burger (visible uniquement sur mobile) -->
-            <button id="mobileMenu" class="md:hidden text-white text-2xl focus:outline-none">☰</button>
+    <main>
+    <header class="phead" style="--img:url(img/disques.jpg)">
+        <div class="wrap">
+            <h1 class="tagt">Mes réalisations</h1>
+            <p class="lead">Chaque projet est un vinyle. Choisis une pochette pour la poser sur la platine, puis fais tourner le disque à la main pour scratcher.</p>
         </div>
-    </div>
+    </header>
 
-    <!-- Menu mobile (caché par défaut) -->
-<div id="navLinks" class="hidden flex-col gap-4 mt-4 text-base font-bold text-gray-300 uppercase tracking-widest md:hidden">
-    <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-    <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-    <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-    <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-    <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-    <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-</div>
-</nav>
-    <section class="max-w-7xl mx-auto px-6 py-12">
-        <div class="text-center mb-16">
-           <h1 class="text-3xl md:text-6xl font-extrabold text-white mb-4 uppercase italic pl-2"> Mes <span class="text-gradient">Réalisations</span></h1>
-            <p class="text-gray-400 italic">Explorez mes projets en cliquant sur les cartes ci-dessous.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <a href="serveur glpi.pdf" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
-                <div>
-                    <div class="text-emerald-500 text-3xl mb-4"><i class="fas fa-tools"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Serveur GLPI</h3>
-                    <p class="text-gray-400 text-sm mb-6">J'ai mis en place et fait la gestion d'une solution complète de gestion de parc informatique et helpdesk, c'était un projets imposée par MDS (My Digital School).</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
-            <a href="Installation serveur PXE.pdf" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
-                <div>
-                    <div class="text-blue-500 text-3xl mb-4"><i class="fas fa-server"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Serveur PXE</h3>
-                    <p class="text-gray-400 text-sm mb-6">J'ai effectué et configuré un serveur PXE (Preboot Execution Environnement), pour un projet pour mon Bac RISC.</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
-            <a href="RATP.pdf" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 border-emerald-500/20 bg-emerald-900/5 flex flex-col justify-between">
-                <div>
-                    <div class="text-emerald-400 text-3xl mb-4"><i class="fas fa-file-contract"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Rapport RATP</h3>
-                    <p class="text-gray-400 text-sm mb-6">J'ai écris une documentation technique ou j'ai analysée produit et maintenus les appareils mécaniques et electroniques au sein du RER B.</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center border-emerald-500/30">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
-            <a href="https://fert-romain.github.io/Wiki-League-of-legends-/" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
-                <div>
-                    <div class="text-purple-500 text-3xl mb-4"><i class="fas fa-gamepad"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Site Wiki LoL</h3>
-                    <p class="text-gray-400 text-sm mb-6">j'ai crée une base de données informative sur un jeux vidéo qui s'apellent "League of Legends" ou l'on peut retrouver toute les informations du jeux, c'est un porjet personnel de ma part.</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
-            <a href="https://fert-romain.github.io/Site-de-Formation-de-pizza/" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
-                <div>
-                    <div class="text-orange-500 text-3xl mb-4"><i class="fas fa-pizza-slice"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Formation Pizza</h3>
-                    <p class="text-gray-400 text-sm mb-6">j'ai crée un site web vitrine dédié à un centre de formation de pizzaiolos, d'après une maquette imposées par l'école pour un travaux pratique.</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
-            <a href="https://fert-romain.github.io/Cr-ation-d-un-site-interactif-clavier-souris/" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
-                <div>
-                    <div class="text-pink-500 text-3xl mb-4"><i class="fas fa-mouse-pointer"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Clic Interactive</h3>
-                    <p class="text-gray-400 text-sm mb-6">j'ai crée un interface dynamique basée sur les interactions utilisateurs en temps réel, imposées par l'école pour un travaux pratique.</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
-            <a href="https://fert-romain.github.io/Cr-ation-mini-jeux-devinez-le-chiffre/" target="_blank" class="glass-card rounded-3xl overflow-hidden group p-8 flex flex-col justify-between">
-                <div>
-                    <div class="text-yellow-500 text-3xl mb-4"><i class="fas fa-question-circle"></i></div>
-                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight">Devinez le nombre</h3>
-                    <p class="text-gray-400 text-sm mb-6">J'ai crée un petit jeu logique développé en JS pour travailler les boucles et conditions, imposées par l'école pour un travaux pratique.</p>
-                </div>
-                <div class="btn-action text-xs font-bold uppercase tracking-widest py-3 px-6 rounded-xl text-center">
-                    Cliquez ici <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
-                </div>
-            </a>
-
+    <section class="band concrete" style="padding-top:clamp(56px,7vw,90px)">
+        <div class="wrap deck">
+            <div class="tt">
+                <div class="disc" id="disc" tabindex="0" role="group" aria-label="Vinyle : flèches gauche et droite pour scratcher"><div id="rec"><canvas width="900" height="900"></canvas></div><div class="shine"></div></div>
+                <svg class="arm" viewBox="0 0 200 392" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><defs><radialGradient id="bs" cx=".38" cy=".32"><stop offset="0" stop-color="#f4f4f7"/><stop offset=".6" stop-color="#9c9ea7"/><stop offset="1" stop-color="#4c4e56"/></radialGradient><linearGradient id="cw" x1="0" x2="1"><stop offset="0" stop-color="#2a2930"/><stop offset=".45" stop-color="#77767f"/><stop offset="1" stop-color="#1d1c22"/></linearGradient></defs><circle cx="154" cy="68" r="35" fill="#0004"/><circle cx="150" cy="62" r="34" fill="url(#bs)"/><circle cx="150" cy="62" r="24" fill="#2b2a31"/><g id="arm"><path d="M157 49V214L99 277" fill="none" stroke="#0004" stroke-width="9" stroke-linejoin="round"/><rect x="138" y="8" width="24" height="38" rx="4" fill="url(#cw)"/><path d="M150 40V205L92 268" fill="none" stroke="#8a8c95" stroke-width="9" stroke-linejoin="round"/><path d="M148.5 40V204L91 265" fill="none" stroke="#fbfbfd" stroke-width="3.5" stroke-linejoin="round"/><path d="M102 252l12 12-28 30-15-14z" fill="#24232a"/><path d="M90 268l9 9-10 11-9-9z" fill="#ff4438"/></g><circle cx="150" cy="62" r="9" fill="url(#bs)"/></svg>
+                <div class="pitch" aria-hidden="true"><i></i></div>
+                <button id="snd" type="button" aria-pressed="false">Son</button>
+            </div>
+            <div>
+                <div class="crate" id="crate"></div>
+                <div id="info" aria-live="polite"><small>PDF</small><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk. C'était un projet imposé par MDS (My Digital School).</p><a class="btn" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></div>
+            </div>
         </div>
     </section>
 
-    <div class="text-center pb-20">
-        <a href="index.html" class="text-gray-600 hover:text-emerald-400 uppercase text-xs font-bold tracking-[0.4em] transition-all group">
-            <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-2 transition-transform"></i> Revenir à la page principale
-        </a>
-    </div>
-
-    <footer class="py-12 text-center text-gray-700 text-xs uppercase tracking-widest">
-        © 2026 — Romain Fert
+    <section class="band concrete" style="padding-top:0">
+        <div class="wrap">
+            <h2>Prochains départs</h2>
+            <p class="lead">Tous mes projets d'un coup d'œil.</p>
+            <ol class="board" id="board">
+                <li><a href="serveur%20glpi.pdf" target="_blank" rel="noopener" data-w="GLPI"><b>Serveur GLPI</b><em>PDF</em><span>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk. C'était un projet imposé par MDS (My Digital School).</span></a></li>
+                <li><a href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener" data-w="PXE"><b>Serveur PXE</b><em>PDF</em><span>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour un projet de mon Bac Pro RISC.</span></a></li>
+                <li><a href="RATP.pdf" target="_blank" rel="noopener" data-w="RATP"><b>Rapport RATP</b><em>PDF</em><span>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</span></a></li>
+                <li><a href="https://fert-romain.github.io/Wiki-League-of-legends-/" target="_blank" rel="noopener" data-w="LOL"><b>Site Wiki LoL</b><em>Site web</em><span>J'ai créé une base de données informative sur le jeu vidéo League of Legends, où l'on retrouve toutes les informations du jeu. C'est un projet personnel.</span></a></li>
+                <li><a href="https://fert-romain.github.io/Site-de-Formation-de-pizza/" target="_blank" rel="noopener" data-w="PIZZA"><b>Formation Pizza</b><em>Site web</em><span>J'ai créé un site vitrine pour un centre de formation de pizzaiolos, d'après une maquette imposée par l'école pour un travail pratique.</span></a></li>
+                <li><a href="https://fert-romain.github.io/Cr-ation-d-un-site-interactif-clavier-souris/" target="_blank" rel="noopener" data-w="CLIC"><b>Clic Interactive</b><em>Site web</em><span>J'ai créé une interface dynamique basée sur les interactions de l'utilisateur en temps réel, imposée par l'école pour un travail pratique.</span></a></li>
+                <li><a href="https://fert-romain.github.io/Cr-ation-mini-jeux-devinez-le-chiffre/" target="_blank" rel="noopener" data-w="1-100"><b>Devinez le nombre</b><em>Site web</em><span>J'ai créé un petit jeu de logique en JavaScript pour travailler les boucles et les conditions, imposé par l'école pour un travail pratique.</span></a></li>
+            </ol>
+        <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
+        </div>
+    </section>
+    </main>
+    <footer>
+        © 2026 — Romain Fert • Portfolio Professionnel SISR
+        <small>Photos : Hin Bong Yeung, Eric Krull, Mick Haupt, Alp Ancel et Max van den Oetelaar sur <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
     </footer>
-
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,197 +1,125 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Romain Fert | Expertise Infrastructure & Systèmes</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Portfolio de Romain Fert, apprenti technicien systèmes et réseaux en BTS SIO SISR : projets, compétences, parcours, veille et contact.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Chango&family=Sedgwick+Ave+Display&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .timeline-item::before { content: ''; position: absolute; left: -9px; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 4px solid; }
-        section[id] { scroll-margin-top: 80px; }
-    </style>
 </head>
-<body class="text-gray-300">
-
-    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-4 sm:px-6 md:px-12">
-        <div class="flex justify-between items-center gap-3">
-            <a href="index.html" class="flex items-center gap-2">
-                <div class="w-10 h-10 shrink-0 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
-                <span class="text-white font-extrabold text-lg sm:text-2xl tracking-tighter uppercase italic">Romain Fert</span>
-            </a>
-
-            <div class="hidden xl:flex gap-8 text-base font-bold text-gray-300 uppercase tracking-widest">
-                <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-                <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-                <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-                <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-                <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-                <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="index.html#contact" class="hidden sm:inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">Contact</a>
-                <button id="mobileMenu" type="button" aria-label="Menu" class="xl:hidden text-white text-2xl p-2">☰</button>
-            </div>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a href="index.html" class="logo" aria-label="Romain Fert, accueil"><b>RF</b><span>Romain Fert</span></a>
+            <nav class="links" id="navLinks" aria-label="Principal">
+            <a href="index.html#about">À propos</a>
+            <a href="index.html#skills">Compétences</a>
+            <a href="projets.html">Projets</a>
+            <a href="veille.html">Veille</a>
+            <a href="cv.html">Mon CV</a>
+            <a href="index.html#contact">Contact</a>
+            </nav>
+            <button id="mobileMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
         </div>
+    </header>
 
-        <div id="navLinks" class="hidden flex-col gap-4 mt-4 max-h-[70vh] overflow-y-auto text-base font-bold text-gray-300 uppercase tracking-widest xl:hidden">
-            <a href="index.html#about" class="nav-link hover:text-emerald-400">À propos</a>
-            <a href="index.html#skills" class="nav-link hover:text-emerald-400">Compétences</a>
-            <a href="projets.html" class="nav-link hover:text-emerald-400">Projets</a>
-            <a href="veille.html" class="nav-link hover:text-emerald-400">Veille</a>
-            <a href="cv.html" class="nav-link hover:text-emerald-400">Mon CV</a>
-            <a href="index.html#contact" class="nav-link hover:text-emerald-400">Contact</a>
-        </div>
-    </nav>
-
-    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
-        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-emerald-600/20 blur-[120px] rounded-full"></div>
-        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full"></div>
-
-        <div class="relative mb-8 group">
-            <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
-            <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-white/10 glass-card">
-                <img src="1788853517431.png" alt="Romain Fert" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
-            </div>
-            <div class="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 border-4 border-[#030712] rounded-full"></div>
-        </div>
-
-        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight uppercase italic">Romain <span class="text-gradient">Fert</span></h1>
-        <p class="max-w-2xl text-gray-400 text-lg md:text-xl mb-10 leading-relaxed italic">"Administrer le présent, sécuriser le futur."</p>
-        <div class="flex flex-col sm:flex-row gap-4">
-            <a href="projets.html" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition shadow-lg shadow-emerald-900/20">Voir mes projets</a>
-            <a href="#about" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl font-bold transition">En savoir plus</a>
-        </div>
-    </section>
-
-    <section id="about" class="py-24 max-w-6xl mx-auto px-6">
-        <div class="glass-card p-6 sm:p-10 rounded-[2.5rem] text-left">
-            <h2 class="text-3xl font-bold text-white mb-6 uppercase italic"><span class="text-emerald-500">#</span> À propos de moi</h2>
-            <p class="text-gray-400 leading-relaxed text-lg">Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
-        </div>
-    </section>
-
-    <section id="skills" class="py-24 max-w-6xl mx-auto px-6 text-left">
-        <h2 class="text-3xl font-bold text-white mb-16 flex items-center gap-4 italic uppercase">
-            <span class="w-12 h-0.5 bg-emerald-500"></span> Mes Compétences
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-card p-8 rounded-3xl border-t-4 border-t-emerald-500">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="text-emerald-500 text-2xl"><i class="fas fa-server"></i></div>
-                    <h3 class="text-xl font-bold text-white uppercase tracking-widest">Systèmes</h3>
+    <main>
+    <section class="hero" id="accueil">
+        <img src="img/tunnel.jpg" alt="" fetchpriority="high">
+        <div class="scrim"></div>
+        <canvas id="piece" aria-hidden="true"></canvas>
+        <canvas id="paint" aria-label="Mur à taguer avec la souris ou le doigt"></canvas>
+        <div class="wrap">
+            <div class="low">
+                <div class="sign">
+                    <h1>Romain Fert</h1>
+                    <p class="role">Apprenti technicien systèmes et réseaux, BTS SIO option SISR</p>
+                    <q>Administrer le présent, sécuriser le futur.</q>
+                    <div class="acts"><a class="btn" href="projets.html">Voir mes projets</a><a class="btn ghost" href="#about">En savoir plus</a></div>
                 </div>
-                <ul class="space-y-3 text-sm text-gray-400">
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Windows Server (AD, DNS, DHCP)</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Administration Linux (Debian, Ubuntu)</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Virtualisation (VMware, VirtualBox)</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-emerald-500"></i> Déploiement PXE / WDS</li>
-                </ul>
+                <div class="caps" role="group" aria-label="Bombes de peinture"><span>Tague le mur</span><button type="button" style="--c:#ff4438" aria-label="Rouge" aria-pressed="true"></button><button type="button" style="--c:#2747e0" aria-label="Bleu" aria-pressed="false"></button><button type="button" style="--c:#ffcd00" aria-label="Jaune" aria-pressed="false"></button><button type="button" id="wipe">Effacer</button></div>
             </div>
-            <div class="glass-card p-8 rounded-3xl border-t-4 border-t-blue-500">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="text-blue-500 text-2xl"><i class="fas fa-network-wired"></i></div>
-                    <h3 class="text-xl font-bold text-white uppercase tracking-widest">Réseaux</h3>
+        </div>
+    </section>
+
+    <section id="about" class="band concrete">
+        <svg class="drip" data-c="#141217" aria-hidden="true"></svg>
+        <div class="wrap about">
+            <figure class="polaroid" style="margin:0"><span class="tape"></span><img src="1788853517431.png" alt="Portrait de Romain Fert"><span>Romain</span></figure>
+            <div>
+                <h2>À propos de moi</h2>
+                <p>Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="parcours" class="band blue">
+        <svg class="drip" data-c="#141217" aria-hidden="true"></svg>
+        <div class="wrap">
+            <h2>Ma ligne</h2>
+            <p class="lead">Mon parcours scolaire et professionnel, station par station.</p>
+            <div class="route">
+                <div class="row" style="--c:#ff8fb4"><span class="rl"><i class="fas fa-graduation-cap"></i> École</span>
+                    <ol>
+                        <li><small>2023 – 2025</small><b>Bac Pro RISC</b>Réseaux Informatiques et Systèmes Communicants. CFA Utec Émerainville, mention Bien.</li>
+                        <li class="now"><small>2025 – 2027</small><b>BTS SIO option SISR</b>École My-Digital-School</li>
+                    </ol>
                 </div>
-                <ul class="space-y-3 text-sm text-gray-400">
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-blue-500"></i> Configuration Switchs & VLANs</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-blue-500"></i> Protocoles TCP/IP, Routage</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-blue-500"></i> Cisco Packet Tracer</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-blue-500"></i> Monitoring & Supervision (GLPI)</li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-3xl border-t-4 border-t-purple-500">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="text-purple-500 text-2xl"><i class="fas fa-code"></i></div>
-                    <h3 class="text-xl font-bold text-white uppercase tracking-widest">Web & Outils</h3>
+                <div class="row" style="--c:#ffcd00"><span class="rl"><i class="fas fa-briefcase"></i> Entreprise</span>
+                    <ol>
+                        <li><img src="Logo-ratp.png" alt="RATP"><small>2023 – 2025</small><b>RATP</b>Apprenti maintenance informatique. Maintenance électronique et informatique sur le réseau RER B.</li>
+                        <li class="now"><img src="securinfor-logo.webp" alt="SecurInfor"><small>2025 – 2027</small><b>SecurInfor</b>Apprenti technicien helpdesk N1. Support technique, gestion des incidents, déploiement de postes informatiques.</li>
+                    </ol>
                 </div>
-                <ul class="space-y-3 text-sm text-gray-400">
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-purple-500"></i> HTML5 / CSS3 / Tailwind</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-purple-500"></i> JavaScript (DOM)</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-purple-500"></i> Gestion de version Git / GitHub</li>
-                    <li class="flex items-center gap-2"><i class="fas fa-check text-[10px] text-purple-500"></i> Suite Microsoft 365</li>
-                </ul>
             </div>
         </div>
     </section>
 
-    <section id="entreprises" class="py-24 max-w-6xl mx-auto px-6 text-left">
-        <h2 class="text-3xl font-bold text-white mb-16 uppercase italic"><span class="text-emerald-500">#</span> Parcours Professionnel</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-emerald-500">
-                <img src="securinfor-logo.webp" alt="SecurInfor" class="h-12 w-auto mb-6">
-                <h3 class="text-xl font-bold text-white uppercase italic">SecurInfor (2025 - 2027)</h3>
-                <p class="text-emerald-500 font-medium mb-4">Apprenti Technicien Helpdesk N1</p>
-                <p class="text-gray-400 text-sm">Support technique, gestion des incidents, déploiement de postes informatiques.</p>
-            </div>
-            <div class="glass-card p-8 rounded-3xl border-l-4 border-l-emerald-500">
-                <img src="Logo-ratp.png" alt="RATP" class="h-12 w-auto mb-6">
-                <h3 class="text-xl font-bold text-white uppercase italic">RATP (2023 - 2025)</h3>
-                <p class="text-emerald-500 font-medium mb-4">Apprenti Maintenance Informatique</p>
-                <p class="text-gray-400 text-sm">Maintenance électronique et informatique sur le réseau RER B.</p>
+    <section id="skills" class="tiles">
+        <div class="wrap">
+            <h2>Mes compétences</h2>
+            <div class="lines">
+                <article class="ln" style="--c:#ffcd00"><header><span class="num"><i class="fas fa-server"></i></span><h3>Ligne Systèmes</h3></header>
+                    <ol><li>Windows Server (AD, DNS, DHCP)</li><li>Administration Linux (Debian, Ubuntu)</li><li>Virtualisation (VMware, VirtualBox)</li><li>Déploiement PXE / WDS</li></ol></article>
+                <article class="ln" style="--c:#7d93ff"><header><span class="num"><i class="fas fa-network-wired"></i></span><h3>Ligne Réseaux</h3></header>
+                    <ol><li>Configuration switchs et VLANs</li><li>Protocoles TCP/IP, routage</li><li>Cisco Packet Tracer</li><li>Monitoring et supervision (GLPI)</li></ol></article>
+                <article class="ln" style="--c:#ff8fb4"><header><span class="num"><i class="fas fa-code"></i></span><h3>Ligne Web et outils</h3></header>
+                    <ol><li>HTML5 / CSS3 / Tailwind</li><li>JavaScript (DOM)</li><li>Gestion de version Git / GitHub</li><li>Suite Microsoft 365</li></ol></article>
             </div>
         </div>
     </section>
 
-    <section id="timeline" class="py-24 max-w-4xl mx-auto px-6 text-left">
-        <h2 class="text-3xl font-bold text-white mb-16 uppercase italic text-center">Mon Parcours <span class="text-emerald-500">Scolaire</span></h2>
-        <div class="border-l-2 border-emerald-500/30 ml-4 space-y-12">
-            <div class="relative pl-10 timeline-item">
-                <span class="text-emerald-500 font-bold text-sm uppercase">2025 - 2027</span>
-                <h3 class="text-xl font-bold text-white uppercase">BTS SIO Option SISR</h3>
-                <p class="text-gray-500 italic">École My-Digital-School</p>
-            </div>
-            <div class="relative pl-10 timeline-item">
-                <span class="text-emerald-500 font-bold text-sm uppercase">2023 - 2025</span>
-                <h3 class="text-xl font-bold text-white uppercase">BAC PRO RISC (Réseaux Informatiques et Systèmes Communicants)</h3>
-                <p class="text-gray-500 italic">CFA Utec Émerainville. Mention Bien.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="reseaux" class="py-24 max-w-4xl mx-auto px-6">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-12 italic uppercase text-center">Mes Réseaux <span class="text-emerald-500">Professionnels</span></h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <a href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener" class="glass-card p-6 rounded-2xl flex items-center gap-6 hover:bg-emerald-500/10 transition group">
-                <div class="text-4xl text-[#0077b5] group-hover:scale-110 transition-transform"><i class="fab fa-linkedin"></i></div>
-                <div class="text-left">
-                    <h3 class="text-white font-bold uppercase tracking-wider">LinkedIn</h3>
-                    <p class="text-gray-500 text-xs italic">Profil professionnel & réseau</p>
+    <section id="contact" class="band contact">
+        <svg class="drip" data-c="#b3ac9f" aria-hidden="true"></svg>
+        <div class="wrap go">
+            <div>
+                <h2>On prend le prochain métro ?</h2>
+                <p class="lead">Une question ou une opportunité ? Parlons-en.</p>
+                <div class="stick" id="reseaux">
+                    <a class="st" href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>LinkedIn<small>Profil professionnel et réseau</small></span></a>
+                    <a class="st" href="https://github.com/Romain-Fert" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub<small>Dépôts de projets et code source</small></span></a>
                 </div>
-            </a>
-            <a href="https://github.com/Romain-Fert" target="_blank" rel="noopener" class="glass-card p-6 rounded-2xl flex items-center gap-6 hover:bg-emerald-500/10 transition group">
-                <div class="text-4xl text-white group-hover:scale-110 transition-transform"><i class="fab fa-github"></i></div>
-                <div class="text-left">
-                    <h3 class="text-white font-bold uppercase tracking-wider">GitHub</h3>
-                    <p class="text-gray-500 text-xs italic">Dépôts de projets & code source</p>
-                </div>
-            </a>
+            </div>
+            <div class="ticket">
+                <h3>Me contacter</h3>
+                <form action="https://formspree.io/f/meerygpw" method="POST">
+                    <label for="name">Nom complet<input id="name" type="text" name="name" autocomplete="name" required></label>
+                    <label for="email">Email<input id="email" type="email" name="email" autocomplete="email" required></label>
+                    <label for="message">Message<textarea id="message" name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="btn dark">Envoyer le message <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
         </div>
     </section>
-
-    <section id="contact" class="py-24 max-w-4xl mx-auto px-6">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold text-white mb-4 uppercase italic">Me <span class="text-emerald-500">Contacter</span></h2>
-            <p class="text-gray-400 italic">Une question ou une opportunité ? Parlons-en.</p>
-        </div>
-        <div class="glass-card p-6 sm:p-8 md:p-12 rounded-[2.5rem]">
-            <form action="https://formspree.io/f/meerygpw" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input type="text" name="name" placeholder="Nom complet" required class="w-full min-w-0 border rounded-2xl px-6 py-4 outline-none transition focus:border-emerald-500">
-                <input type="email" name="email" placeholder="Email" required class="w-full min-w-0 border rounded-2xl px-6 py-4 outline-none transition focus:border-emerald-500">
-                <textarea name="message" rows="5" placeholder="Votre message..." required class="w-full border rounded-2xl px-6 py-4 md:col-span-2 outline-none transition resize-none focus:border-emerald-500"></textarea>
-                <button type="submit" class="md:col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-5 rounded-2xl transition flex items-center justify-center gap-3 shadow-lg shadow-emerald-900/20">
-                    <span>Envoyer le message</span> <i class="fas fa-paper-plane"></i>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <footer class="py-12 px-6 text-center text-gray-600 text-xs uppercase tracking-[0.3em]">
+    </main>
+    <footer>
         © 2026 — Romain Fert • Portfolio Professionnel SISR
+        <small>Photos : Hin Bong Yeung, Eric Krull, Mick Haupt, Alp Ancel et Max van den Oetelaar sur <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
     </footer>
-
     <script src="script.js"></script>
 </body>
 </html>

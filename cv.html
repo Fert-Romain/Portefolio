@@ -1,87 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mon CV | Romain Fert</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Le curriculum vitae de Romain Fert, apprenti technicien helpdesk et étudiant en BTS SIO SISR, à consulter ou télécharger en PDF.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Chango&family=Sedgwick+Ave+Display&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="pt-24">
-
-    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5 py-5 px-4 sm:px-6 md:px-12">
-        <div class="flex justify-between items-center gap-3">
-            <a href="index.html" class="flex items-center gap-2">
-                <div class="w-10 h-10 shrink-0 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black text-2xl">RF</div>
-                <span class="text-white font-extrabold text-lg sm:text-2xl tracking-tighter uppercase italic">Romain Fert</span>
-            </a>
-            <div class="hidden xl:flex gap-8 text-base font-bold text-gray-300 uppercase tracking-widest">
-                <a href="index.html#about" class="nav-link hover:text-emerald-400 transition-colors duration-300">À propos</a>
-                <a href="index.html#skills" class="nav-link hover:text-emerald-400 transition-colors duration-300">Compétences</a>
-                <a href="projets.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Projets</a>
-                <a href="veille.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Veille</a>
-                <a href="cv.html" class="nav-link hover:text-emerald-400 transition-colors duration-300">Mon CV</a>
-                <a href="index.html#contact" class="nav-link hover:text-emerald-400 transition-colors duration-300">Contact</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="index.html#contact" class="hidden sm:inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-full text-sm font-black uppercase tracking-tighter transition-all shadow-lg shadow-emerald-900/20">Contact</a>
-                <button id="mobileMenu" type="button" aria-label="Menu" class="xl:hidden text-white text-2xl p-2">☰</button>
-            </div>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a href="index.html" class="logo" aria-label="Romain Fert, accueil"><b>RF</b><span>Romain Fert</span></a>
+            <nav class="links" id="navLinks" aria-label="Principal">
+            <a href="index.html#about">À propos</a>
+            <a href="index.html#skills">Compétences</a>
+            <a href="projets.html">Projets</a>
+            <a href="veille.html">Veille</a>
+            <a href="cv.html" aria-current="page">Mon CV</a>
+            <a href="index.html#contact">Contact</a>
+            </nav>
+            <button id="mobileMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
         </div>
-        <div id="navLinks" class="hidden flex-col gap-4 mt-4 max-h-[70vh] overflow-y-auto text-base font-bold text-gray-300 uppercase tracking-widest xl:hidden">
-            <a href="index.html#about" class="nav-link hover:text-emerald-400">À propos</a>
-            <a href="index.html#skills" class="nav-link hover:text-emerald-400">Compétences</a>
-            <a href="projets.html" class="nav-link hover:text-emerald-400">Projets</a>
-            <a href="veille.html" class="nav-link hover:text-emerald-400">Veille</a>
-            <a href="cv.html" class="nav-link hover:text-emerald-400">Mon CV</a>
-            <a href="index.html#contact" class="nav-link hover:text-emerald-400">Contact</a>
+    </header>
+
+    <main>
+    <header class="phead" style="--img:url(img/disquaire.jpg)">
+        <div class="wrap">
+            <h1 class="tagt">Mon curriculum vitae</h1>
+            <p class="lead">Consultez mon parcours académique et professionnel ou téléchargez le document officiel.</p>
         </div>
-    </nav>
+    </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 uppercase italic tracking-tighter">Mon <span class="text-gradient">Curriculum Vitae</span></h1>
-            <p class="text-gray-400 italic">Consultez mon parcours académique et professionnel ou téléchargez le document officiel.</p>
-        </div>
-
-        <div class="glass-card !transform-none p-4 md:p-6 rounded-[2.5rem] flex flex-col items-center gap-4 mb-16">
-            <img src="cv.png" alt="CV de Romain Fert" class="w-full max-w-3xl h-auto rounded-2xl shadow-xl">
-
-            <a href="CV.pdf" download class="w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-2xl font-bold transition shadow-xl shadow-emerald-900/40">
-                <i class="fas fa-download mr-2"></i> Télécharger le PDF
-            </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
-            <div class="glass-card p-6 rounded-2xl text-center">
-                <div class="text-emerald-500 mb-3 text-2xl"><i class="fas fa-graduation-cap"></i></div>
-                <h3 class="text-white font-bold uppercase text-xs mb-1">Dernier Diplôme</h3>
-                <p class="text-gray-400 text-sm">Bac Pro RISC (Réseaux Informatiques et Systèmes Communicants)</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl text-center">
-                <div class="text-blue-500 mb-3 text-2xl"><i class="fas fa-briefcase"></i></div>
-                <h3 class="text-white font-bold uppercase text-xs mb-1">Poste Actuel</h3>
-                <p class="text-gray-400 text-sm">Apprenti technicien helpdesk à SecurInfor</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl text-center">
-                <div class="text-purple-500 mb-3 text-2xl"><i class="fas fa-map-marker-alt"></i></div>
-                <h3 class="text-white font-bold uppercase text-xs mb-1">Localisation</h3>
-                <p class="text-gray-400 text-sm">Île-de-France</p>
+    <section class="band concrete" style="padding-top:clamp(56px,7vw,90px)">
+        <div class="wrap cvgrid">
+            <div class="cvsheet"><span class="tape"></span><img src="cv.png" alt="CV de Romain Fert"></div>
+            <div>
+                <a href="CV.pdf" download class="btn"><i class="fas fa-download"></i> Télécharger le PDF</a>
+                <div class="signs">
+                    <div class="msign"><i class="fas fa-graduation-cap"></i><div><b>Dernier diplôme</b>Bac Pro RISC (Réseaux Informatiques et Systèmes Communicants)</div></div>
+                    <div class="msign"><i class="fas fa-briefcase"></i><div><b>Poste actuel</b>Apprenti technicien helpdesk à SecurInfor</div></div>
+                    <div class="msign"><i class="fas fa-map-marker-alt"></i><div><b>Localisation</b>Île-de-France</div></div>
+                </div>
+        <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
             </div>
         </div>
-
-        <div class="text-center">
-            <a href="index.html" class="text-gray-600 hover:text-emerald-400 uppercase text-xs font-bold tracking-[0.4em] transition-all">
-                <i class="fas fa-arrow-left mr-2"></i> Revenir à la page principale
-            </a>
-        </div>
+    </section>
     </main>
-
-    <footer class="py-12 px-6 text-center text-gray-700 text-[10px] uppercase tracking-[0.3em] mt-12 border-t border-white/5">
-        © 2026 — Romain Fert • Tous droits réservés
+    <footer>
+        © 2026 — Romain Fert • Portfolio Professionnel SISR
+        <small>Photos : Hin Bong Yeung, Eric Krull, Mick Haupt, Alp Ancel et Max van den Oetelaar sur <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
     </footer>
-
     <script src="script.js"></script>
 </body>
 </html>

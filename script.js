@@ -122,7 +122,7 @@ const decrypt = el => {
     while (walk.nextNode()) nodes.push([walk.currentNode, walk.currentNode.textContent]);
     // Les lettres apparaissent une par une, de gauche à droite ; les symboles restants changent lentement
     const total = nodes.reduce((n, [, t]) => n + [...t].filter(ch => /\p{L}|\p{N}/u.test(ch)).length, 0);
-    const tick = Math.max(90, Math.min(170, 2400 / total));
+    const tick = Math.max(75, Math.min(140, 2000 / total));
     let shown = -2;
     const step = () => {
         let i = 0;

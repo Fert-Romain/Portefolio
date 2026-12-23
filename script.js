@@ -109,27 +109,27 @@ if (cv) {
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-/* Texte qui se déchiffre (Decrypted Text) */
-const UP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', LO = 'abcdefghijklmnopqrstuvwxyz';
-const glyph = ch => ch == ' ' ? ch : (ch == ch.toUpperCase() && ch != ch.toLowerCase() ? UP : LO)[Math.random() * 26 | 0];
+/* Texte qui se déchiffre façon Matrix : symboles qui défilent, dans la couleur d'origine du titre */
+const MATRIX = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+const glyph = () => MATRIX[Math.random() * MATRIX.length | 0];
 const decrypt = el => {
     if (still || el.dataset.busy) return;
     el.dataset.busy = 1;
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
     // On fige la taille du titre pour que rien ne bouge autour pendant l'animation
     const h = el.offsetHeight + 'px'; el.style.minHeight = el.style.maxHeight = h; el.style.whiteSpace = 'nowrap';
-    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
     const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) nodes.push([walk.currentNode, walk.currentNode.textContent]);
-    const total = nodes.reduce((n, [, t]) => n + t.length, 0);
-    let shown = 0, tick = 0;
-    const step = () => {
-        let i = 0;
-        for (const [node, txt] of nodes) node.textContent = [...txt].map(ch => (i++ < shown || !/\p{L}/u.test(ch)) ? ch : glyph(ch)).join('');
-        if (++tick > 6) shown += Math.max(1, total / 22);
-        if (shown < total) setTimeout(step, 38);
+    // Chaque lettre se fige à un moment au hasard, comme dans la pluie de code de Matrix
+    const t0 = performance.now(), dur = 1100;
+    const at = nodes.map(([, t]) => [...t].map(() => 250 + Math.random() * (dur - 250)));
+    const step = now => {
+        const e = now - t0;
+        nodes.forEach(([node, txt], n) => { node.textContent = [...txt].map((ch, k) => (e >= at[n][k] || !/\p{L}|\p{N}/u.test(ch)) ? ch : glyph()).join(''); });
+        if (e < dur) setTimeout(() => step(performance.now()), 45);
         else { nodes.forEach(([n, t]) => n.textContent = t); el.style.minHeight = el.style.maxHeight = el.style.whiteSpace = ''; delete el.dataset.busy; }
     };
-    step();
+    step(t0);
 };
 const h1 = document.querySelector('h1');
 if (h1) { decrypt(h1); h1.addEventListener('mouseenter', () => decrypt(h1)); }

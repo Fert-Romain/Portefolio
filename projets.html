@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes projets | Romain Fert</title>
-    <meta name="description" content="Les projets de Romain Fert : serveur GLPI, serveur PXE, rapport RATP et sites web, présentés comme des vinyles à poser sur une platine.">
+    <meta name="description" content="Les réalisations de Romain Fert en BTS SIO SISR : serveur GLPI, serveur PXE, rapport RATP et sites web.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Chango&family=Sedgwick+Ave+Display&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,11 +16,11 @@
         <div class="wrap">
             <nav class="links" id="navLinks" aria-label="Principal">
             <a href="index.html">Accueil</a>
-            <a href="index.html#about">À propos</a>
+            <a href="index.html#parcours">Parcours</a>
             <a href="index.html#skills">Compétences</a>
             <a href="projets.html" aria-current="page">Projets</a>
             <a href="veille.html">Veille</a>
-            <a href="cv.html">Mon CV</a>
+            <a href="cv.html">CV</a>
             <a href="index.html#contact">Contact</a>
             </nav>
             <button id="mobileMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -28,52 +28,35 @@
     </header>
 
     <main>
-    <header class="phead" style="--img:url(img/disques.jpg)">
+    <header class="phead">
         <div class="wrap">
-            <h1 class="tagt">Mes réalisations</h1>
-            <p class="lead">Chaque projet est un vinyle. Choisis une pochette pour la poser sur la platine, puis fais tourner le disque à la main pour scratcher.</p>
+            <p class="path">~/projets</p>
+            <h1>Mes réalisations</h1>
+            <p class="lead">Mes projets techniques en systèmes et réseaux, et mes réalisations en développement web.</p>
         </div>
     </header>
 
-    <section class="band concrete" style="padding-top:clamp(56px,7vw,90px)">
-        <div class="wrap deck">
-            <div class="tt">
-                <div class="disc" id="disc" tabindex="0" role="group" aria-label="Vinyle : flèches gauche et droite pour scratcher"><div id="rec"><canvas width="900" height="900"></canvas></div><div class="shine"></div></div>
-                <svg class="arm" viewBox="0 0 200 392" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><defs><radialGradient id="bs" cx=".38" cy=".32"><stop offset="0" stop-color="#f4f4f7"/><stop offset=".6" stop-color="#9c9ea7"/><stop offset="1" stop-color="#4c4e56"/></radialGradient><linearGradient id="cw" x1="0" x2="1"><stop offset="0" stop-color="#2a2930"/><stop offset=".45" stop-color="#77767f"/><stop offset="1" stop-color="#1d1c22"/></linearGradient></defs><circle cx="154" cy="68" r="35" fill="#0004"/><circle cx="150" cy="62" r="34" fill="url(#bs)"/><circle cx="150" cy="62" r="24" fill="#2b2a31"/><g id="arm"><path d="M157 49V214L99 277" fill="none" stroke="#0004" stroke-width="9" stroke-linejoin="round"/><rect x="138" y="8" width="24" height="38" rx="4" fill="url(#cw)"/><path d="M150 40V205L92 268" fill="none" stroke="#8a8c95" stroke-width="9" stroke-linejoin="round"/><path d="M148.5 40V204L91 265" fill="none" stroke="#fbfbfd" stroke-width="3.5" stroke-linejoin="round"/><path d="M102 252l12 12-28 30-15-14z" fill="#24232a"/><path d="M90 268l9 9-10 11-9-9z" fill="#ff4438"/></g><circle cx="150" cy="62" r="9" fill="url(#bs)"/></svg>
-                <div class="pitch" aria-hidden="true"><i></i></div>
-                <button id="snd" type="button" aria-pressed="false">Son</button>
-            </div>
-            <div>
-                <div class="crate" id="crate"></div>
-                <div id="info" aria-live="polite"><small>PDF</small><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk. C'était un projet imposé par MDS (My Digital School).</p><span class="trk"></span><a class="btn" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="band concrete" style="padding-top:0">
+    <section class="sec" style="padding-top:48px">
         <div class="wrap">
-            <h2>Prochains départs</h2>
-            <p class="lead">Tous mes projets d'un coup d'œil.</p>
-            <!-- Musique d'un vinyle : ajoute sur son lien data-audio="audio/fichier.mp3", et si tu veux
-                 data-track="Titre – Artiste", data-start="30" (début de l'extrait en secondes) et data-len="60" (durée).
-                 Sans data-audio, le vinyle joue un beat synthétisé. N'utilise que des morceaux dont tu as les droits. -->
-            <ol class="board" id="board">
-                <li><a href="serveur%20glpi.pdf" target="_blank" rel="noopener" data-w="GLPI" data-audio="audio/hip-hop-beat-urban-rap.mp3" data-track="Hip Hop Beat Urban Rap – Sound4Stock (Pixabay)"><b>Serveur GLPI</b><em>PDF</em><span>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk. C'était un projet imposé par MDS (My Digital School).</span></a></li>
-                <li><a href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener" data-w="PXE" data-audio="audio/urban-hip-hop-rap-beat.mp3" data-track="Urban Hip Hop Rap Beat – Sound4Stock (Pixabay)"><b>Serveur PXE</b><em>PDF</em><span>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour un projet de mon Bac Pro RISC.</span></a></li>
-                <li><a href="RATP.pdf" target="_blank" rel="noopener" data-w="RATP"><b>Rapport RATP</b><em>PDF</em><span>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</span></a></li>
-                <li><a href="https://fert-romain.github.io/Wiki-League-of-legends-/" target="_blank" rel="noopener" data-w="LOL"><b>Site Wiki LoL</b><em>Site web</em><span>J'ai créé une base de données informative sur le jeu vidéo League of Legends, où l'on retrouve toutes les informations du jeu. C'est un projet personnel.</span></a></li>
-                <li><a href="https://fert-romain.github.io/Site-de-Formation-de-pizza/" target="_blank" rel="noopener" data-w="PIZZA"><b>Formation Pizza</b><em>Site web</em><span>J'ai créé un site vitrine pour un centre de formation de pizzaiolos, d'après une maquette imposée par l'école pour un travail pratique.</span></a></li>
-                <li><a href="https://fert-romain.github.io/Cr-ation-d-un-site-interactif-clavier-souris/" target="_blank" rel="noopener" data-w="CLIC"><b>Clic Interactive</b><em>Site web</em><span>J'ai créé une interface dynamique basée sur les interactions de l'utilisateur en temps réel, imposée par l'école pour un travail pratique.</span></a></li>
-                <li><a href="https://fert-romain.github.io/Cr-ation-mini-jeux-devinez-le-chiffre/" target="_blank" rel="noopener" data-w="1-100"><b>Devinez le nombre</b><em>Site web</em><span>J'ai créé un petit jeu de logique en JavaScript pour travailler les boucles et les conditions, imposé par l'école pour un travail pratique.</span></a></li>
-            </ol>
-        <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
+            <div class="filters" role="group" aria-label="Filtrer les projets">
+                <button type="button" data-f="all" aria-pressed="true">Tous</button>
+                <button type="button" data-f="infra" aria-pressed="false">Systèmes et réseaux</button>
+                <button type="button" data-f="web" aria-pressed="false">Développement web</button>
+            </div>
+            <div class="cards">
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-ticket"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk.</p><p class="ctx">Projet My-Digital-School</p><a class="btn sm ghost" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-network-wired"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Serveur PXE</h3><p>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour déployer des systèmes par le réseau.</p><p class="ctx">Projet de Bac Pro RISC</p><a class="btn sm ghost" href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-train-subway"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Rapport RATP</h3><p>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</p><p class="ctx">Alternance à la RATP</p><a class="btn sm ghost" href="RATP.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-book-open"></i></span><span class="tag">Développement web</span></div><h3>Site Wiki LoL</h3><p>J'ai créé une base de données informative sur le jeu vidéo League of Legends, où l'on retrouve toutes les informations du jeu.</p><p class="ctx">Projet personnel</p><a class="btn sm ghost" href="https://fert-romain.github.io/Wiki-League-of-legends-/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-pizza-slice"></i></span><span class="tag">Développement web</span></div><h3>Formation Pizza</h3><p>J'ai créé un site vitrine pour un centre de formation de pizzaiolos, d'après une maquette imposée.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm ghost" href="https://fert-romain.github.io/Site-de-Formation-de-pizza/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-computer-mouse"></i></span><span class="tag">Développement web</span></div><h3>Clic Interactive</h3><p>J'ai créé une interface dynamique basée sur les interactions de l'utilisateur en temps réel, au clavier et à la souris.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm ghost" href="https://fert-romain.github.io/Cr-ation-d-un-site-interactif-clavier-souris/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-dice"></i></span><span class="tag">Développement web</span></div><h3>Devinez le nombre</h3><p>J'ai créé un petit jeu de logique en JavaScript pour travailler les boucles et les conditions.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm ghost" href="https://fert-romain.github.io/Cr-ation-mini-jeux-devinez-le-chiffre/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
+            </div>
+            <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
         </div>
     </section>
     </main>
-    <footer>
-        © 2026 — Romain Fert • Portfolio Professionnel SISR
-        <small>Photos : Hin Bong Yeung, Eric Krull, Mick Haupt, Alp Ancel et Max van den Oetelaar sur <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
-    </footer>
+    <footer><b>romain@sisr:~$</b> © 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
     <script src="script.js"></script>
 </body>
 </html>

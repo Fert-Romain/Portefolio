@@ -7,7 +7,7 @@
     <meta name="description" content="La veille technologique de Romain Fert : IA et cybersécurité, maintenance des infrastructures et flux RSS en direct.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Chango&family=Sedgwick+Ave+Display&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,11 +16,11 @@
         <div class="wrap">
             <nav class="links" id="navLinks" aria-label="Principal">
             <a href="index.html">Accueil</a>
-            <a href="index.html#about">À propos</a>
+            <a href="index.html#parcours">Parcours</a>
             <a href="index.html#skills">Compétences</a>
             <a href="projets.html">Projets</a>
             <a href="veille.html" aria-current="page">Veille</a>
-            <a href="cv.html">Mon CV</a>
+            <a href="cv.html">CV</a>
             <a href="index.html#contact">Contact</a>
             </nav>
             <button id="mobileMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -28,104 +28,74 @@
     </header>
 
     <main>
-    <header class="phead" style="--img:url(img/monstres.jpg)">
+    <header class="phead">
         <div class="wrap">
-            <h1 class="tagt">Veille technologique</h1>
+            <p class="path">~/veille</p>
+            <h1>Veille technologique</h1>
             <p class="lead">Ma sélection d'articles sur l'évolution de la cybersécurité, de l'intelligence artificielle et de la maintenance des infrastructures.</p>
         </div>
     </header>
 
-    <section class="band concrete" style="padding-top:clamp(56px,7vw,90px)">
+    <section class="sec" style="padding-top:48px">
         <div class="wrap">
-            <div class="cat" style="--c:#ff8fb4">
-            <h2>IA et cybersécurité</h2>
-            <div class="posters">
-                <a class="poster" href="https://www.microsoft.com/fr-fr/security/business/security-101/what-is-ai-for-cybersecurity" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-shield-alt"></i></span><h3>L'IA au service de la Cybersécurité (Microsoft)</h3><p>Analyse approfondie de la manière dont l'intelligence artificielle révolutionne la défense numérique. Cet article explore la détection proactive des menaces en temps réel, l'automatisation des réponses aux incidents et la lutte contre les cyberattaques de plus en plus sophistiquées.</p><span class="go2">Lire l'article <i class="fas fa-external-link-alt"></i></span></a>
-                <a class="poster" href="https://www.itforbusiness.fr/cisco-live-2025-ia-et-cybersecurite-au-centre-du-jeu-et-des-reseaux-92064" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-network-wired"></i></span><h3>Cisco Live : L'IA au Cœur des Réseaux</h3><p>Retour sur les annonces majeures de Cisco concernant l'intégration native de l'IA au cœur des infrastructures réseaux. Focus sur la convergence entre l'observabilité des systèmes, la sécurité des flux de données et la simplification de la gestion de parc pour les administrateurs.</p><span class="go2">Lire l'article <i class="fas fa-external-link-alt"></i></span></a>
+            <div class="cat">
+                <h2>IA et cybersécurité</h2>
+                <div class="posts">
+                <a class="post" href="https://www.microsoft.com/fr-fr/security/business/security-101/what-is-ai-for-cybersecurity" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-shield-halved"></i></span><h3>L'IA au service de la Cybersécurité (Microsoft)</h3><p>Analyse approfondie de la manière dont l'intelligence artificielle révolutionne la défense numérique. Cet article explore la détection proactive des menaces en temps réel, l'automatisation des réponses aux incidents et la lutte contre les cyberattaques de plus en plus sophistiquées.</p><span class="go">Lire l'article <i class="fas fa-arrow-up-right-from-square"></i></span></a>
+                <a class="post" href="https://www.itforbusiness.fr/cisco-live-2025-ia-et-cybersecurite-au-centre-du-jeu-et-des-reseaux-92064" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-network-wired"></i></span><h3>Cisco Live : L'IA au Cœur des Réseaux</h3><p>Retour sur les annonces majeures de Cisco concernant l'intégration native de l'IA au cœur des infrastructures réseaux. Focus sur la convergence entre l'observabilité des systèmes, la sécurité des flux de données et la simplification de la gestion de parc pour les administrateurs.</p><span class="go">Lire l'article <i class="fas fa-arrow-up-right-from-square"></i></span></a>
+                </div>
             </div>
+            <div class="cat">
+                <h2>Maintenance et infrastructures</h2>
+                <div class="posts">
+                <a class="post" href="https://www.everping.eu/blog/maintenance-informatique" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-server"></i></span><h3>Le Guide Complet de la Maintenance</h3><p>Un état des lieux des meilleures pratiques en matière de maintenance informatique d'entreprise. L'article détaille l'importance de l'équilibre entre maintenance préventive, corrective et évolutive pour garantir la continuité d'activité (PCA) et la performance des postes de travail.</p><span class="go">Lire l'article <i class="fas fa-arrow-up-right-from-square"></i></span></a>
+                <a class="post" href="https://www.cover-me.io/blog/maintenance-des-reseaux-informatiques-un-enjeu-vital-pour-votre-entreprise" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-diagram-project"></i></span><h3>Maintenance Réseau : Un Enjeu Vital</h3><p>Une analyse centrée sur l'infrastructure réseau. Ce blog met en avant les risques liés au manque de supervision et de mise à jour des équipements (switchs, routeurs, pare-feux). Il expose comment une maintenance rigoureuse prévient les pannes bloquantes et sécurise les échanges de données.</p><span class="go">Lire l'article <i class="fas fa-arrow-up-right-from-square"></i></span></a>
+                </div>
             </div>
-
-            <div class="cat" style="--c:#7d93ff">
-            <h2>Maintenance et infrastructures</h2>
-            <div class="posters">
-                <a class="poster" href="https://www.everping.eu/blog/maintenance-informatique" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-server"></i></span><h3>Le Guide Complet de la Maintenance</h3><p>Un état des lieux des meilleures pratiques en matière de maintenance informatique d'entreprise. L'article détaille l'importance de l'équilibre entre maintenance préventive, corrective et évolutive pour garantir la continuité d'activité (PCA) et la performance des postes de travail.</p><span class="go2">Lire l'article <i class="fas fa-external-link-alt"></i></span></a>
-                <a class="poster" href="https://www.cover-me.io/blog/maintenance-des-reseaux-informatiques-un-enjeu-vital-pour-votre-entreprise" target="_blank" rel="noopener"><span class="ico"><i class="fas fa-project-diagram"></i></span><h3>Maintenance Réseau : Un Enjeu Vital</h3><p>Une analyse centrée sur l'infrastructure réseau. Ce blog met en avant les risques liés au manque de supervision et de mise à jour des équipements (switchs, routeurs, pare-feux). Il expose comment une maintenance rigoureuse prévient les pannes bloquantes et sécurise les échanges de données.</p><span class="go2">Lire l'article <i class="fas fa-external-link-alt"></i></span></a>
+            <div class="cat">
+                <h2>Flux RSS en direct</h2>
+                <p>Les derniers articles de mes sources de veille, mis à jour automatiquement.</p>
+                <div id="rss-articles" class="posts">
+                    <p>Chargement des articles…</p>
+                </div>
             </div>
-            </div>
-
-            <div class="cat" style="--c:#ffcd00">
-            <h2>Flux RSS en direct</h2>
-            <p>Les derniers articles de mes sources de veille, mis à jour automatiquement.</p>
-            <div id="rss-articles" class="posters">
-                <p>Chargement des articles…</p>
-            </div>
-            </div>
-        <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
+            <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
         </div>
     </section>
     </main>
-    <footer>
-        © 2026 — Romain Fert • Portfolio Professionnel SISR
-        <small>Photos : Hin Bong Yeung, Eric Krull, Mick Haupt, Alp Ancel et Max van den Oetelaar sur <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
-    </footer>
+    <footer><b>romain@sisr:~$</b> © 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
     <script>
 const FEEDS = [
-    { nom: "CERT-FR",  url: "https://www.cert.ssi.gouv.fr/feed/",                 icone: "fa-shield-alt" },
+    { nom: "CERT-FR",  url: "https://www.cert.ssi.gouv.fr/feed/",                 icone: "fa-shield-halved" },
     { nom: "LeMagIT",  url: "https://www.lemagit.fr/rss/ContentSyndication.xml",  icone: "fa-network-wired" },
     { nom: "Korben",   url: "https://korben.info/feed",                           icone: "fa-microchip" },
     { nom: "ZATAZ",    url: "https://www.zataz.com/feed/",                        icone: "fa-user-secret" }
 ];
 const ARTICLES_PAR_FLUX = 3;
-
-function echapper(texte) {
-    const d = document.createElement("div");
-    d.textContent = texte || "";
-    return d.innerHTML.replace(/"/g, "&quot;");
-}
-
-function resume(html) {
-    const d = document.createElement("div");
-    d.innerHTML = html || "";
-    const t = (d.textContent || "").trim();
-    return t.length > 180 ? t.slice(0, 180) + "…" : t;
-}
-
-function lienSur(url) {
-    return /^https?:\/\//i.test(url || "") ? url : "#";
-}
-
+function echapper(texte) { const d = document.createElement("div"); d.textContent = texte || ""; return d.innerHTML.replace(/"/g, "&quot;"); }
+function resume(html) { const d = document.createElement("div"); d.innerHTML = html || ""; const t = (d.textContent || "").trim(); return t.length > 180 ? t.slice(0, 180) + "…" : t; }
+function lienSur(url) { return /^https?:\/\//i.test(url || "") ? url : "#"; }
 async function chargerFlux(flux) {
     const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(flux.url));
     const data = await r.json();
     if (data.status !== "ok") throw new Error(flux.nom);
     return data.items.slice(0, ARTICLES_PAR_FLUX).map(i => ({ ...i, source: flux.nom, icone: flux.icone }));
 }
-
 async function afficherRSS() {
     const conteneur = document.getElementById("rss-articles");
     if (!conteneur) return;
-
     const resultats = await Promise.allSettled(FEEDS.map(chargerFlux));
-    const articles = resultats
-        .filter(r => r.status === "fulfilled")
-        .flatMap(r => r.value)
-        .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-
-    if (articles.length === 0) {
-        conteneur.innerHTML = "<p>Impossible de charger les flux pour le moment.</p>";
-        return;
-    }
-
+    const articles = resultats.filter(r => r.status === "fulfilled").flatMap(r => r.value).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+    if (articles.length === 0) { conteneur.innerHTML = "<p>Impossible de charger les flux pour le moment.</p>"; return; }
     conteneur.innerHTML = articles.map(a => `
-        <a class="poster" href="${echapper(lienSur(a.link))}" target="_blank" rel="noopener">
+        <a class="post" href="${echapper(lienSur(a.link))}" target="_blank" rel="noopener">
             <span class="ico"><i class="fas ${a.icone}"></i></span>
             <span class="src">${echapper(a.source)} • ${new Date((a.pubDate || "").replace(" ", "T")).toLocaleDateString("fr-FR")}</span>
             <h3>${echapper(a.title)}</h3>
             <p>${echapper(resume(a.description))}</p>
-            <span class="go2">Lire l'article <i class="fas fa-external-link-alt"></i></span>
+            <span class="go">Lire l'article <i class="fas fa-arrow-up-right-from-square"></i></span>
         </a>`).join("");
 }
-
 document.addEventListener("DOMContentLoaded", afficherRSS);
     </script>
     <script src="script.js"></script>

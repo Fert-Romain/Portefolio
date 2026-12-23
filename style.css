@@ -201,5 +201,6 @@ footer b{font-family:var(--mono);font-weight:500;color:var(--cyan)}
 .ic{flex:none}
 @media(max-width:600px){.exam header{flex-direction:column;gap:12px}}
 /* Symboles Matrix pendant l'animation des titres : cyan, et le prochain à se transformer en blanc lumineux */
-.mx{color:var(--cyan);-webkit-text-fill-color:var(--cyan);text-shadow:0 0 10px #38bdf899}
-.mx.hd{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 12px #ffffff,0 0 24px #38bdf8}
+.mx{position:relative;visibility:hidden}
+.mx::after{content:attr(data-g);visibility:visible;position:absolute;left:50%;top:0;transform:translateX(-50%);color:var(--cyan);-webkit-text-fill-color:var(--cyan);text-shadow:0 0 10px #38bdf899}
+.mx.hd::after{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 12px #ffffff,0 0 24px #38bdf8}

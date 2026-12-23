@@ -116,8 +116,6 @@ const decrypt = el => {
     if (still || el.dataset.busy) return;
     el.dataset.busy = 1;
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
-    // On fige la taille du titre pour que rien ne bouge autour pendant l'animation
-    const h = el.offsetHeight + 'px'; el.style.minHeight = el.style.maxHeight = h; el.style.whiteSpace = 'nowrap';
     // Chaque bout de texte passe dans une enveloppe le temps de l'animation, pour colorer les symboles un par un
     const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) nodes.push(walk.currentNode);
@@ -136,11 +134,12 @@ const decrypt = el => {
                 if (!isChar(ch)) return esc(ch);
                 const k = i++;
                 if (k < shown) return esc(ch);
-                return `<span class="mx${k == Math.max(shown, 0) ? ' hd' : ''}">${glyph()}</span>`;
+                // La vraie lettre garde sa place (invisible) et le symbole s'affiche par-dessus : la mise en page ne bouge pas
+                return `<span class="mx${k == Math.max(shown, 0) ? ' hd' : ''}" data-g="${glyph()}">${esc(ch)}</span>`;
             }).join('');
         });
         if (shown++ < total) setTimeout(step, tick);
-        else { parts.forEach(([w, n]) => w.replaceWith(n)); el.style.minHeight = el.style.maxHeight = el.style.whiteSpace = ''; delete el.dataset.busy; }
+        else { parts.forEach(([w, n]) => w.replaceWith(n)); delete el.dataset.busy; }
     };
     step();
 };

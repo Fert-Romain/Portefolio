@@ -127,7 +127,7 @@ const decrypt = el => {
     // Les lettres apparaissent une par une, de gauche à droite. Les symboles en attente sont cyan,
     // le prochain à se transformer brille en blanc, comme la tête d'une colonne de Matrix
     const total = parts.reduce((n, [, , t]) => n + [...t].filter(isChar).length, 0);
-    const tick = Math.max(75, Math.min(140, 2000 / total));
+    const tick = Math.max(65, Math.min(120, 1700 / total));
     let shown = -2;
     const step = () => {
         let i = 0;

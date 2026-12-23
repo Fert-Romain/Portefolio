@@ -22,6 +22,8 @@ filters.forEach(b => b.addEventListener('click', () => {
 const term = $('#term');
 if (term && !still) {
     const lines = [...term.querySelectorAll('[data-l]')].map(l => ({ cmd: l.classList.contains('c'), text: l.dataset.l }));
+    // On réserve dès le départ la hauteur finale du terminal pour que la page ne bouge pas pendant la frappe
+    term.style.minHeight = term.offsetHeight + parseFloat(getComputedStyle(term).lineHeight) + 'px';
     term.textContent = '';
     let i = 0;
     const cursor = document.createElement('span'); cursor.className = 'cur';
@@ -108,10 +110,13 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* Texte qui se déchiffre (Decrypted Text) */
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>/';
+const UP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', LO = 'abcdefghijklmnopqrstuvwxyz';
+const glyph = ch => ch == ' ' ? ch : (ch == ch.toUpperCase() && ch != ch.toLowerCase() ? UP : LO)[Math.random() * 26 | 0];
 const decrypt = el => {
     if (still || el.dataset.busy) return;
     el.dataset.busy = 1;
+    // On fige la taille du titre pour que rien ne bouge autour pendant l'animation
+    const h = el.offsetHeight + 'px'; el.style.minHeight = el.style.maxHeight = h; el.style.whiteSpace = 'nowrap';
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
     const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) nodes.push([walk.currentNode, walk.currentNode.textContent]);
@@ -119,10 +124,10 @@ const decrypt = el => {
     let shown = 0, tick = 0;
     const step = () => {
         let i = 0;
-        for (const [node, txt] of nodes) node.textContent = [...txt].map(ch => (i++ < shown || ch == ' ') ? ch : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+        for (const [node, txt] of nodes) node.textContent = [...txt].map(ch => (i++ < shown || !/\p{L}/u.test(ch)) ? ch : glyph(ch)).join('');
         if (++tick > 6) shown += Math.max(1, total / 22);
         if (shown < total) setTimeout(step, 38);
-        else { nodes.forEach(([n, t]) => n.textContent = t); delete el.dataset.busy; }
+        else { nodes.forEach(([n, t]) => n.textContent = t); el.style.minHeight = el.style.maxHeight = el.style.whiteSpace = ''; delete el.dataset.busy; }
     };
     step();
 };

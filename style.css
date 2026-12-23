@@ -200,3 +200,6 @@ footer b{font-family:var(--mono);font-weight:500;color:var(--cyan)}
 @media(max-width:860px){.exams{grid-template-columns:minmax(0,1fr)}}
 .ic{flex:none}
 @media(max-width:600px){.exam header{flex-direction:column;gap:12px}}
+/* Symboles Matrix pendant l'animation des titres : cyan, et le prochain à se transformer en blanc lumineux */
+.mx{color:var(--cyan);-webkit-text-fill-color:var(--cyan);text-shadow:0 0 10px #38bdf899}
+.mx.hd{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 12px #ffffff,0 0 24px #38bdf8}

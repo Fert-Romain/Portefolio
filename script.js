@@ -118,17 +118,29 @@ const decrypt = el => {
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
     // On fige la taille du titre pour que rien ne bouge autour pendant l'animation
     const h = el.offsetHeight + 'px'; el.style.minHeight = el.style.maxHeight = h; el.style.whiteSpace = 'nowrap';
+    // Chaque bout de texte passe dans une enveloppe le temps de l'animation, pour colorer les symboles un par un
     const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) nodes.push([walk.currentNode, walk.currentNode.textContent]);
-    // Les lettres apparaissent une par une, de gauche à droite ; les symboles restants changent lentement
-    const total = nodes.reduce((n, [, t]) => n + [...t].filter(ch => /\p{L}|\p{N}/u.test(ch)).length, 0);
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    const parts = nodes.map(n => { const w = document.createElement('span'); n.replaceWith(w); return [w, n, n.textContent]; });
+    const esc = ch => ch == '<' ? '&lt;' : ch == '&' ? '&amp;' : ch;
+    const isChar = ch => /\p{L}|\p{N}/u.test(ch);
+    // Les lettres apparaissent une par une, de gauche à droite. Les symboles en attente sont cyan,
+    // le prochain à se transformer brille en blanc, comme la tête d'une colonne de Matrix
+    const total = parts.reduce((n, [, , t]) => n + [...t].filter(isChar).length, 0);
     const tick = Math.max(75, Math.min(140, 2000 / total));
     let shown = -2;
     const step = () => {
         let i = 0;
-        nodes.forEach(([node, txt]) => { node.textContent = [...txt].map(ch => !/\p{L}|\p{N}/u.test(ch) ? ch : (i++ < shown ? ch : glyph())).join(''); });
+        parts.forEach(([w, , txt]) => {
+            w.innerHTML = [...txt].map(ch => {
+                if (!isChar(ch)) return esc(ch);
+                const k = i++;
+                if (k < shown) return esc(ch);
+                return `<span class="mx${k == Math.max(shown, 0) ? ' hd' : ''}">${glyph()}</span>`;
+            }).join('');
+        });
         if (shown++ < total) setTimeout(step, tick);
-        else { nodes.forEach(([n, t]) => n.textContent = t); el.style.minHeight = el.style.maxHeight = el.style.whiteSpace = ''; delete el.dataset.busy; }
+        else { parts.forEach(([w, n]) => w.replaceWith(n)); el.style.minHeight = el.style.maxHeight = el.style.whiteSpace = ''; delete el.dataset.busy; }
     };
     step();
 };

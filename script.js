@@ -144,7 +144,7 @@ document.querySelectorAll('.stats b').forEach(b => countSeen.observe(b));
 if (hover && !still) {
     /* Lueur qui suit la souris (Spotlight Card) */
     document.addEventListener('pointermove', e => {
-        const c = e.target.closest && e.target.closest('.card,.sk,.tc,.post,.stats div,.social a,.infos div');
+        const c = e.target.closest && e.target.closest('.exam,.card,.sk,.tc,.post,.stats div,.social a,.infos div');
         if (!c) return; const r = c.getBoundingClientRect();
         c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
     });

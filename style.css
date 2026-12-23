@@ -38,7 +38,7 @@ a{color:inherit;text-underline-offset:4px}
 .links a:hover{color:var(--ink);background:#ffffff0d}
 .links a[aria-current]{color:#04121c;background:var(--cyan);font-weight:600}
 #mobileMenu{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:21px;cursor:pointer}
-@media(max-width:900px){
+@media(max-width:1020px){
   #mobileMenu{display:grid;place-items:center}
   .links{display:none;position:absolute;left:-18px;right:-18px;top:100%;flex-direction:column;gap:6px;padding:14px 18px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg)}
   .links.open{display:flex}
@@ -177,12 +177,26 @@ footer b{font-family:var(--mono);font-weight:500;color:var(--cyan)}
 @keyframes flow{to{background-position:300% 0}}
 .shiny{background:linear-gradient(110deg,#c3cfdd 42%,#ffffff 50%,#c3cfdd 58%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
 @keyframes shine{from{background-position:160% 0}to{background-position:-60% 0}}
-.card,.sk,.tc,.post,.stats div,.social a,.infos div{position:relative}
-.card::after,.sk::after,.tc::after,.post::after,.stats div::after,.social a::after,.infos div::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--c,var(--cyan)) 20%,transparent),transparent 62%);opacity:0;transition:opacity .3s}
-.card:hover::after,.sk:hover::after,.tc:hover::after,.post:hover::after,.stats div:hover::after,.social a:hover::after,.infos div:hover::after{opacity:1}
+.exam,.card,.sk,.tc,.post,.stats div,.social a,.infos div{position:relative}
+.exam::after,.card::after,.sk::after,.tc::after,.post::after,.stats div::after,.social a::after,.infos div::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--c,var(--cyan)) 20%,transparent),transparent 62%);opacity:0;transition:opacity .3s}
+.exam:hover::after,.card:hover::after,.sk:hover::after,.tc:hover::after,.post:hover::after,.stats div:hover::after,.social a:hover::after,.infos div:hover::after{opacity:1}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 .net::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 68%,var(--cyan) 80%,var(--violet) 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 6s linear infinite;pointer-events:none}
 @keyframes orbit{to{--ang:360deg}}
 .photo{transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .btn{will-change:transform}
 #sparks{position:fixed;inset:0;z-index:100;width:100%;height:100%;pointer-events:none}
+
+/* Épreuves E5 et E6 */
+.exams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.exam{position:relative;display:flex;flex-direction:column;gap:18px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:18px;background:linear-gradient(170deg,var(--card2),var(--card))}
+.exam header{display:flex;gap:16px;align-items:flex-start}
+.exam .path{margin-bottom:6px;color:var(--c)}
+.exam h2{font-size:clamp(24px,2.6vw,30px)}
+.exam .chips{margin:0}
+.exam>p{color:#c9d4e2}
+.soon{display:flex;gap:12px;align-items:center;margin-top:auto;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px}
+.soon i{color:var(--c)}
+@media(max-width:860px){.exams{grid-template-columns:minmax(0,1fr)}}
+.ic{flex:none}
+@media(max-width:600px){.exam header{flex-direction:column;gap:12px}}

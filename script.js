@@ -33,44 +33,16 @@ document.querySelectorAll('a.u').forEach(u => u.addEventListener('click', e => {
     }, 320);
 }));
 
-/* Texte qui se déchiffre façon Matrix : symboles qui défilent, dans la couleur d'origine du titre */
-const MATRIX = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
-const glyph = () => MATRIX[Math.random() * MATRIX.length | 0];
-const decrypt = el => {
-    if (still || el.dataset.busy) return;
-    el.dataset.busy = 1;
-    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
-    // Chaque bout de texte passe dans une enveloppe le temps de l'animation, pour colorer les symboles un par un
-    const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) nodes.push(walk.currentNode);
-    const parts = nodes.map(n => { const w = document.createElement('span'); n.replaceWith(w); return [w, n, n.textContent]; });
-    const esc = ch => ch == '<' ? '&lt;' : ch == '&' ? '&amp;' : ch;
-    const isChar = ch => /\p{L}|\p{N}/u.test(ch);
-    // Les lettres apparaissent une par une, de gauche à droite. Les symboles en attente sont cyan,
-    // le prochain à se transformer brille en blanc, comme la tête d'une colonne de Matrix
-    const total = parts.reduce((n, [, , t]) => n + [...t].filter(isChar).length, 0);
-    const tick = Math.max(65, Math.min(120, 1700 / total));
-    let shown = -2;
-    const step = () => {
-        let i = 0;
-        parts.forEach(([w, , txt]) => {
-            w.innerHTML = [...txt].map(ch => {
-                if (!isChar(ch)) return esc(ch);
-                const k = i++;
-                if (k < shown) return esc(ch);
-                // La vraie lettre garde sa place (invisible) et le symbole s'affiche par-dessus : la mise en page ne bouge pas
-                return `<span class="mx${k == Math.max(shown, 0) ? ' hd' : ''}" data-g="${glyph()}">${esc(ch)}</span>`;
-            }).join('');
-        });
-        if (shown++ < total) setTimeout(step, tick);
-        else { parts.forEach(([w, n]) => w.replaceWith(n)); delete el.dataset.busy; }
-    };
-    step();
-};
-const h1 = document.querySelector('h1');
-if (h1) { decrypt(h1); h1.addEventListener('mouseenter', () => decrypt(h1)); }
-const h2Seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { h2Seen.unobserve(e.target); decrypt(e.target); } }), { threshold: .6 });
-document.querySelectorAll('h2').forEach(h => h2Seen.observe(h));
+/* Titres : un faisceau d'activité balaie le texte et allume les lettres, comme un transfert de données */
+const titles = [...document.querySelectorAll('h1, h2')];
+if (!still) {
+    titles.forEach(t => t.classList.add('off'));
+    const light = t => { t.classList.remove('scan'); void t.offsetWidth; t.classList.add('scan'); };
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); light(e.target); } }), { threshold: .6 });
+    titles.forEach(t => seen.observe(t));
+    const h1 = document.querySelector('h1');
+    if (h1) h1.addEventListener('mouseenter', () => { if (h1.classList.contains('scan')) light(h1); });
+}
 
 /* Schéma réseau : des paquets circulent entre les équipements */
 const cv = $('#net');

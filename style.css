@@ -201,8 +201,11 @@ footer{margin-top:20px;padding:22px 16px;background:#14161a;color:#9aa5b2;text-a
 .soon{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px 14px;border:1px dashed #9aa5b2;border-radius:6px;color:var(--mute);font-size:15px}
 .soon i{color:var(--amber)}
 
-/* Titres façon Matrix : symboles superposés aux vraies lettres, sans décaler la mise en page */
-.mx{position:relative;visibility:hidden}
-.mx::after{content:attr(data-g);visibility:visible;position:absolute;left:50%;top:0;transform:translateX(-50%);color:var(--blue);-webkit-text-fill-color:var(--blue);text-shadow:0 0 8px #0a6fb555}
-.mx.hd::after{color:var(--green);-webkit-text-fill-color:var(--green);text-shadow:0 0 10px #22c55e,0 0 18px #22c55e88}
-@media(max-width:600px){.screen canvas{aspect-ratio:4/3}}
+/* Titres : balayage d'activité (le texte s'allume de gauche à droite) et barre de transfert */
+h1.off,h2.off{position:relative;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--ink) 0 40%,#22c55e 45%,#7dd3fc 49%,#c3cbd5 55% 100%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+h1.scan,h2.scan{animation:scan 1.3s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes scan{to{background-position:0 0}}
+h1.off::after,h2.off::after{content:"";position:absolute;left:0;bottom:-8px;width:min(160px,60%);height:3px;border-radius:2px;background:linear-gradient(90deg,#22c55e,#38bdf8);box-shadow:0 0 8px #22c55e88;transform:scaleX(0);transform-origin:left;opacity:0}
+h1.scan::after,h2.scan::after{animation:xfer 1.3s cubic-bezier(.45,0,.2,1) forwards,fade .5s 1.5s forwards}
+@keyframes xfer{0%{opacity:1;transform:scaleX(0)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes fade{from{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(1)}}

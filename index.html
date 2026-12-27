@@ -7,7 +7,7 @@
     <meta name="description" content="Portfolio de Romain Fert, apprenti technicien systèmes et réseaux en BTS SIO option SISR : parcours, compétences, projets, veille et contact.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -32,113 +32,119 @@
     <section class="hero" id="accueil">
         <div class="wrap hero-in">
             <div>
-                <p class="status"><span class="dot"></span>En alternance chez SecurInfor</p>
-                <h1>Romain <span class="grad">Fert</span></h1>
-                <p class="role shiny">Apprenti technicien systèmes et réseaux · BTS SIO SISR</p>
+                <span class="tape room"><span class="led"></span> Salle serveur · Baie RF-01</span>
+                <h1>Romain Fert</h1>
+                <p class="role">Apprenti technicien systèmes et réseaux</p>
                 <p class="quote">« Administrer le présent, sécuriser le futur. »</p>
-                <div class="acts"><a class="btn" href="projets.html"><i class="fas fa-folder-open"></i> Voir mes projets</a><a class="btn ghost" href="cv.html"><i class="fas fa-file-lines"></i> Consulter mon CV</a></div>
-                <div class="term"><div class="bar"><i></i><i></i><i></i><span>romain@sisr: ~</span></div><pre id="term"><span class="c" data-l="whoami"><span class="p">$ </span>whoami</span>
-<span class="o" data-l="romain-fert · apprenti technicien systèmes et réseaux">romain-fert · apprenti technicien systèmes et réseaux</span>
-<span class="c" data-l="cat formation.txt"><span class="p">$ </span>cat formation.txt</span>
-<span class="o" data-l="BTS SIO option SISR · My-Digital-School · 2025 – 2027">BTS SIO option SISR · My-Digital-School · 2025 – 2027</span>
-<span class="c" data-l="cat objectif.txt"><span class="p">$ </span>cat objectif.txt</span>
-<span class="o" data-l="Évoluer vers l'administration système et la sécurité">Évoluer vers l'administration système et la sécurité</span></pre></div>
+                <div class="acts"><a class="btn" href="projets.html">Voir mes projets</a><a class="btn alt" href="cv.html">Consulter mon CV</a></div>
+                <dl class="inv">
+                    <div><dt>Formation</dt><dd>BTS SIO option SISR, My-Digital-School (2025 – 2027)</dd></div>
+                    <div><dt>Alternance</dt><dd>Technicien helpdesk N1 chez SecurInfor</dd></div>
+                    <div><dt>Localisation</dt><dd>Île-de-France</dd></div>
+                </dl>
             </div>
-            <figure class="net" style="margin:0"><canvas id="net" role="img" aria-label="Schéma d'un réseau d'entreprise : Internet, pare-feu, switch avec VLAN, serveur AD, GLPI et postes, avec des paquets qui circulent"></canvas><figcaption><b>●</b> réseau en ligne</figcaption></figure>
-        </div>
-        <div class="wrap stats">
-            <div><b>2023</b><span>début de mon alternance</span></div>
-            <div><b>7</b><span>projets réalisés</span></div>
-            <div><b>3</b><span>entreprises : Depixus, RATP, SecurInfor</span></div>
-            <div><b>2027</b><span>fin de mon BTS SIO</span></div>
-        </div>
-    </section>
-
-    <section id="about" class="sec">
-        <div class="wrap about">
-            <figure class="photo" style="margin:0 auto"><img src="portrait.jpg" alt="Portrait de Romain Fert"><span>BTS SIO · SISR</span></figure>
-            <div>
-            <p class="path">~/a-propos</p>
-            <h2>À propos de moi</h2>
-                <p>Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
-                <ul class="chips"><li>Administration système</li><li>Sécurité informatique</li><li>Support utilisateurs</li><li>Réseaux et VLAN</li></ul>
+            <div class="rack" aria-label="Baie serveur : chaque équipement ouvre une section du portfolio">
+                <div class="units">
+                    <a class="u ports" href="#accueil" style="--h:1"><span class="tape">SW-CORE</span><b>Romain Fert</b><span class="deco"></span><span class="leds"><i class="led b"></i><i class="led"></i><i class="led"></i><i class="led a"></i><i class="led"></i></span></a>
+                    <div class="kvm"><div class="screen"><canvas id="net" role="img" aria-label="Schéma d'un réseau d'entreprise : Internet, pare-feu, switch avec VLAN, serveur AD, GLPI et postes, avec des paquets qui circulent"></canvas><span class="osd">KVM · supervision <b>● en ligne</b></span></div><div class="kbd"></div></div>
+                    <a class="u patch" href="#parcours" style="--h:1"><span class="tape">PATCH-01</span><b>Parcours</b><span class="deco"></span><span class="leds"><i class="led"></i><i class="led b"></i></span></a>
+                    <a class="u " href="#about" style="--h:1"><span class="tape">SRV-01</span><b>Profil</b><span class="deco"></span><span class="leds"><i class="led"></i><i class="led"></i></span></a>
+                    <a class="u bays" href="#skills" style="--h:2"><span class="tape">SRV-02</span><b>Compétences</b><span class="deco"></span><span class="leds"><i class="led"></i><i class="led a"></i><i class="led"></i></span></a>
+                    <a class="u bays" href="projets.html" style="--h:2"><span class="tape">SRV-03</span><b>Projets</b><span class="deco"></span><span class="leds"><i class="led"></i><i class="led"></i><i class="led b"></i></span></a>
+                    <a class="u bays" href="veille.html" style="--h:2"><span class="tape">NAS-01</span><b>Veille</b><span class="deco"></span><span class="leds"><i class="led b"></i><i class="led"></i></span></a>
+                    <a class="u " href="cv.html" style="--h:1"><span class="tape">SRV-04</span><b>CV</b><span class="deco"></span><span class="leds"><i class="led"></i><i class="led"></i></span></a>
+                    <a class="u " href="epreuves.html" style="--h:1"><span class="tape">ARCH-01</span><b>Épreuves E5 et E6</b><span class="deco"></span><span class="leds"><i class="led a"></i><i class="led"></i></span></a>
+                    <a class="u ports" href="#contact" style="--h:1"><span class="tape">RT-01</span><b>Contact</b><span class="deco"></span><span class="leds"><i class="led"></i><i class="led b"></i><i class="led"></i></span></a>
+                    <div class="u ups" style="--h:2"><span class="tape">UPS</span><span class="lcd">ONDULEUR · SECTEUR OK · 42 %</span><span class="leds"><i class="led"></i><i class="led"></i></span></div>
+                </div>
             </div>
         </div>
     </section>
-
-    <section id="parcours" class="sec" style="padding-top:0">
-        <div class="wrap">
-            <p class="path">~/parcours</p>
+    <section class="bay wrap" id="about">
+        <div class="face"><span class="tape">SRV-01</span><span class="nm">Profil</span><span class="deco"></span><span class="leds"><i class="led"></i><i class="led"></i></span></div>
+        <div class="tray">
+            <div class="about">
+                <figure class="photo"><img src="portrait.jpg" alt="Portrait de Romain Fert"><span class="tape">R. FERT · SISR</span></figure>
+                <div>
+                    <h2>À propos de moi</h2>
+                    <p>Actuellement en alternance chez <strong>SecurInfor</strong>, je prépare mon BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux) à My-Digital-School. Mon objectif est d'évoluer vers les métiers de l'administration système et de la sécurité informatique. Curieux et rigoureux, j'aime comprendre comment les infrastructures fonctionnent pour mieux les protéger et les optimiser.</p>
+                    <ul class="chips"><li>Administration système</li><li>Sécurité informatique</li><li>Support utilisateurs</li><li>Réseaux et VLAN</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="bay wrap" id="parcours">
+        <div class="face"><span class="tape">PATCH-01</span><span class="nm">Parcours</span><span class="deco"></span><span class="leds"><i class="led"></i><i class="led b"></i></span></div>
+        <div class="tray">
             <h2>Mon parcours</h2>
             <p class="lead">Ma formation et mes expériences en entreprise, de la plus récente à la plus ancienne.</p>
             <div class="tl">
                 <p class="per">2025 – 2027 <em>en cours</em></p>
                 <div class="pair">
-                    <article class="tc" style="--c:#a78bfa"><span class="k"><i class="fas fa-graduation-cap"></i> École</span><h3>BTS SIO option SISR</h3><p class="w">My-Digital-School, Paris</p><ul><li>Solutions d'infrastructure, systèmes et réseaux</li><li>Formation en alternance</li></ul></article>
-                    <article class="tc" style="--c:#38bdf8"><span class="logo"><img src="img/logo-securinfor.png" alt="SecurInfor"></span><span class="k"><i class="fas fa-briefcase"></i> Entreprise</span><h3>SecurInfor</h3><p class="w">Apprenti technicien helpdesk N1, Rungis</p><ul><li>Création de tickets N1, résolution ou escalade</li><li>Réinitialisation de mots de passe Windows, Citrix et LEA</li><li>Réinitialisation de clés BitLocker</li><li>Assistance par bureau à distance</li><li>Réinstallation d'imprimantes et d'applications</li></ul></article>
+                    <article class="tc" style="--c:#7c3aed"><span class="k"><i class="fas fa-graduation-cap"></i> École</span><h3>BTS SIO option SISR</h3><p class="w">My-Digital-School, Paris</p><ul><li>Solutions d'infrastructure, systèmes et réseaux</li><li>Formation en alternance</li></ul></article>
+                    <article class="tc" style="--c:#0a6fb5"><span class="logo"><img src="img/logo-securinfor.png" alt="SecurInfor"></span><span class="k"><i class="fas fa-briefcase"></i> Entreprise</span><h3>SecurInfor</h3><p class="w">Apprenti technicien helpdesk N1, Rungis</p><ul><li>Création de tickets N1, résolution ou escalade</li><li>Réinitialisation de mots de passe Windows, Citrix et LEA</li><li>Réinitialisation de clés BitLocker</li><li>Assistance par bureau à distance</li><li>Réinstallation d'imprimantes et d'applications</li></ul></article>
                 </div>
                 <p class="per">2023 – 2025</p>
                 <div class="pair">
-                    <article class="tc" style="--c:#a78bfa"><span class="k"><i class="fas fa-graduation-cap"></i> École</span><h3>Bac Pro RISC</h3><p class="w">CFA Utec Émerainville</p><ul><li>Réseaux Informatiques et Systèmes Communicants</li><li>Obtenu avec mention Assez bien</li></ul></article>
-                    <article class="tc" style="--c:#38bdf8"><span class="logo"><img src="img/logo-ratp.png" alt="RATP"></span><span class="k"><i class="fas fa-briefcase"></i> Entreprise</span><h3>RATP</h3><p class="w">Apprenti maintenance informatique et électronique, Paris</p><ul><li>Maintenance électronique et informatique sur le réseau RER B</li><li>Création de réseaux complets : switch, routeur, téléphonie</li><li>Adressage IP des ordinateurs</li><li>Création de VLAN et de tables de routage</li></ul></article>
+                    <article class="tc" style="--c:#7c3aed"><span class="k"><i class="fas fa-graduation-cap"></i> École</span><h3>Bac Pro RISC</h3><p class="w">CFA Utec Émerainville</p><ul><li>Réseaux Informatiques et Systèmes Communicants</li><li>Obtenu avec mention Assez bien</li></ul></article>
+                    <article class="tc" style="--c:#0a6fb5"><span class="logo"><img src="img/logo-ratp.png" alt="RATP"></span><span class="k"><i class="fas fa-briefcase"></i> Entreprise</span><h3>RATP</h3><p class="w">Apprenti maintenance informatique et électronique, Paris</p><ul><li>Maintenance électronique et informatique sur le réseau RER B</li><li>Création de réseaux complets : switch, routeur, téléphonie</li><li>Adressage IP des ordinateurs</li><li>Création de VLAN et de tables de routage</li></ul></article>
                 </div>
                 <p class="per">2022 – 2023</p>
                 <div class="pair">
-                    <article class="tc" style="--c:#a78bfa"><span class="k"><i class="fas fa-graduation-cap"></i> École</span><h3>2nde Bac Pro TNE</h3><p class="w">Lycée Galilée, Paris 13e</p></article>
-                    <article class="tc" style="--c:#38bdf8"><span class="k"><i class="fas fa-briefcase"></i> Stage · juin 2023</span><h3>Depixus</h3><p class="w">Stagiaire administrateur réseaux, Paris</p><ul><li>Paramétrage et configuration de PC</li><li>Paramétrage de switchs Netgear et Cisco</li><li>Travail sur plateforme de test</li></ul></article>
+                    <article class="tc" style="--c:#7c3aed"><span class="k"><i class="fas fa-graduation-cap"></i> École</span><h3>2nde Bac Pro TNE</h3><p class="w">Lycée Galilée, Paris 13e</p></article>
+                    <article class="tc" style="--c:#0a6fb5"><span class="k"><i class="fas fa-briefcase"></i> Stage · juin 2023</span><h3>Depixus</h3><p class="w">Stagiaire administrateur réseaux, Paris</p><ul><li>Paramétrage et configuration de PC</li><li>Paramétrage de switchs Netgear et Cisco</li><li>Travail sur plateforme de test</li></ul></article>
                 </div>
             </div>
         </div>
     </section>
-
-    <section id="skills" class="sec" style="padding-top:0">
-        <div class="wrap">
-            <p class="path">~/competences</p>
+    <section class="bay wrap" id="skills">
+        <div class="face"><span class="tape">SRV-02</span><span class="nm">Compétences</span><span class="deco"></span><span class="leds"><i class="led"></i><i class="led a"></i><i class="led"></i></span></div>
+        <div class="tray">
             <h2>Mes compétences</h2>
-            <div class="skills">
-                <article class="sk" style="--c:#38bdf8"><span class="ic"><i class="fas fa-server"></i></span><h3>Systèmes</h3><ul><li>Windows Server (AD, DNS, DHCP)</li><li>Administration Linux (Debian, Ubuntu)</li><li>Virtualisation (VMware, VirtualBox)</li><li>Déploiement PXE / WDS</li></ul></article>
-                <article class="sk" style="--c:#4ade80"><span class="ic"><i class="fas fa-network-wired"></i></span><h3>Réseaux</h3><ul><li>Configuration switchs et VLANs</li><li>Protocoles TCP/IP, routage</li><li>Cisco Packet Tracer</li><li>Monitoring et supervision (GLPI)</li></ul></article>
-                <article class="sk" style="--c:#f472b6"><span class="ic"><i class="fas fa-headset"></i></span><h3>Support utilisateurs</h3><ul><li>Tickets N1 et escalade</li><li>Assistance à distance</li><li>Comptes, mots de passe et BitLocker</li><li>Imprimantes et applications</li></ul></article>
-                <article class="sk" style="--c:#a78bfa"><span class="ic"><i class="fas fa-code"></i></span><h3>Web et outils</h3><ul><li>HTML5 / CSS3 / Tailwind</li><li>JavaScript (DOM)</li><li>Gestion de version Git / GitHub</li><li>Suite Microsoft 365</li></ul></article>
+            <div class="drives">
+                <article class="drive" style="--c:#38bdf8"><header><i class="fas fa-server"></i><h3>Systèmes</h3><i class="led"></i></header><ul><li>Windows Server (AD, DNS, DHCP)</li><li>Administration Linux (Debian, Ubuntu)</li><li>Virtualisation (VMware, VirtualBox)</li><li>Déploiement PXE / WDS</li></ul></article>
+                <article class="drive" style="--c:#22c55e"><header><i class="fas fa-network-wired"></i><h3>Réseaux</h3><i class="led"></i></header><ul><li>Configuration switchs et VLANs</li><li>Protocoles TCP/IP, routage</li><li>Cisco Packet Tracer</li><li>Monitoring et supervision (GLPI)</li></ul></article>
+                <article class="drive" style="--c:#f5a524"><header><i class="fas fa-headset"></i><h3>Support utilisateurs</h3><i class="led"></i></header><ul><li>Tickets N1 et escalade</li><li>Assistance à distance</li><li>Comptes, mots de passe et BitLocker</li><li>Imprimantes et applications</li></ul></article>
+                <article class="drive" style="--c:#a78bfa"><header><i class="fas fa-code"></i><h3>Web et outils</h3><i class="led"></i></header><ul><li>HTML5 / CSS3 / Tailwind</li><li>JavaScript (DOM)</li><li>Gestion de version Git / GitHub</li><li>Suite Microsoft 365</li></ul></article>
             </div>
         </div>
     </section>
-
-    <section id="projets" class="sec" style="padding-top:0">
-        <div class="wrap">
-            <p class="path">~/projets</p>
+    <section class="bay wrap" id="projets">
+        <div class="face"><span class="tape">SRV-03</span><span class="nm">Projets</span><span class="deco"></span><span class="leds"><i class="led"></i><i class="led"></i><i class="led b"></i></span></div>
+        <div class="tray">
             <h2>Projets à la une</h2>
             <p class="lead">Mes principales réalisations en systèmes et réseaux.</p>
-            <div class="cards">
-                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-ticket"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk.</p><p class="ctx">Projet My-Digital-School</p><a class="btn sm ghost" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-network-wired"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Serveur PXE</h3><p>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour déployer des systèmes par le réseau.</p><p class="ctx">Projet de Bac Pro RISC</p><a class="btn sm ghost" href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-train-subway"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Rapport RATP</h3><p>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</p><p class="ctx">Alternance à la RATP</p><a class="btn sm ghost" href="RATP.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
+            <div class="cards" style="margin-top:22px">
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><i class="fas fa-ticket"></i><span class="tag">Systèmes et réseaux</span></div><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk.</p><p class="ctx">Projet My-Digital-School</p><a class="btn sm alt" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><i class="fas fa-network-wired"></i><span class="tag">Systèmes et réseaux</span></div><h3>Serveur PXE</h3><p>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour déployer des systèmes par le réseau.</p><p class="ctx">Projet de Bac Pro RISC</p><a class="btn sm alt" href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><i class="fas fa-train-subway"></i><span class="tag">Systèmes et réseaux</span></div><h3>Rapport RATP</h3><p>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</p><p class="ctx">Alternance à la RATP</p><a class="btn sm alt" href="RATP.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></article>
             </div>
-            <a class="btn ghost more" href="projets.html">Voir tous mes projets <i class="fas fa-arrow-right"></i></a>
+            <a class="btn more" href="projets.html">Voir tous mes projets</a>
         </div>
     </section>
-
-    <section id="contact" class="sec" style="padding-top:0">
-        <div class="wrap contact">
-            <div>
-            <p class="path">~/contact</p>
-            <h2>Travaillons ensemble</h2>
-            <p class="lead">Une question ou une opportunité ? Parlons-en.</p>
-                <div class="social">
-                    <a href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>LinkedIn<small>Profil professionnel et réseau</small></span></a>
-                    <a href="https://github.com/Fert-Romain" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub<small>Dépôts de projets et code source</small></span></a>
+    <section class="bay wrap" id="contact">
+        <div class="face"><span class="tape">RT-01</span><span class="nm">Contact</span><span class="deco"></span><span class="leds"><i class="led"></i><i class="led b"></i><i class="led"></i></span></div>
+        <div class="tray">
+            <div class="contact">
+                <div>
+                    <h2>Me contacter</h2>
+                    <p class="lead">Une question ou une opportunité ? Parlons-en.</p>
+                    <div class="social">
+                        <a href="https://www.linkedin.com/in/romain-fert-02bb1235a/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>LinkedIn<small>Profil professionnel et réseau</small></span></a>
+                        <a href="https://github.com/Fert-Romain" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub<small>Dépôts de projets et code source</small></span></a>
+                    </div>
                 </div>
+                <form action="https://formspree.io/f/meerygpw" method="POST">
+                    <label for="name">Nom complet<input id="name" type="text" name="name" autocomplete="name" required></label>
+                    <label for="email">Email<input id="email" type="email" name="email" autocomplete="email" required></label>
+                    <label for="message">Message<textarea id="message" name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="btn">Envoyer le message</button>
+                </form>
             </div>
-            <form action="https://formspree.io/f/meerygpw" method="POST">
-                <label for="name">Nom complet<input id="name" type="text" name="name" autocomplete="name" required></label>
-                <label for="email">Email<input id="email" type="email" name="email" autocomplete="email" required></label>
-                <label for="message">Message<textarea id="message" name="message" rows="5" required></textarea></label>
-                <button type="submit" class="btn">Envoyer le message <i class="fas fa-paper-plane"></i></button>
-            </form>
         </div>
     </section>
     </main>
-    <footer><b>romain@sisr:~$</b> © 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
+    <footer>Baie RF-01 · © 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
     <script src="script.js"></script>
 </body>
 </html>

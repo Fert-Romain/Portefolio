@@ -7,7 +7,7 @@
     <meta name="description" content="Les réalisations de Romain Fert en BTS SIO SISR : serveur GLPI, serveur PXE, rapport RATP et sites web.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -29,35 +29,33 @@
     </header>
 
     <main>
-    <header class="phead">
-        <div class="wrap">
-            <p class="path">~/projets</p>
-            <h1>Mes réalisations</h1>
-            <p class="lead">Mes projets techniques en systèmes et réseaux, et mes réalisations en développement web.</p>
-        </div>
+    <header class="phead wrap">
+        <span class="tape">SRV-03 · PROJETS</span>
+        <h1 style="margin-top:14px">Mes réalisations</h1>
+        <p class="lead">Mes projets techniques en systèmes et réseaux, et mes réalisations en développement web.</p>
     </header>
-
-    <section class="sec" style="padding-top:48px">
-        <div class="wrap">
+    <section class="bay wrap">
+        <div class="face"><span class="tape">SRV-03</span><span class="nm">Projets · 7 réalisations</span><span class="deco"></span><span class="leds"><i class="led"></i><i class="led"></i><i class="led b"></i><i class="led"></i></span></div>
+        <div class="tray">
             <div class="filters" role="group" aria-label="Filtrer les projets">
                 <button type="button" data-f="all" aria-pressed="true">Tous</button>
                 <button type="button" data-f="infra" aria-pressed="false">Systèmes et réseaux</button>
                 <button type="button" data-f="web" aria-pressed="false">Développement web</button>
             </div>
             <div class="cards">
-                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-ticket"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk.</p><p class="ctx">Projet My-Digital-School</p><a class="btn sm ghost" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-network-wired"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Serveur PXE</h3><p>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour déployer des systèmes par le réseau.</p><p class="ctx">Projet de Bac Pro RISC</p><a class="btn sm ghost" href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><span class="ic"><i class="fas fa-train-subway"></i></span><span class="tag">Systèmes et réseaux</span></div><h3>Rapport RATP</h3><p>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</p><p class="ctx">Alternance à la RATP</p><a class="btn sm ghost" href="RATP.pdf" target="_blank" rel="noopener">Ouvrir le PDF <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-book-open"></i></span><span class="tag">Développement web</span></div><h3>Site Wiki LoL</h3><p>J'ai créé une base de données informative sur le jeu vidéo League of Legends, où l'on retrouve toutes les informations du jeu.</p><p class="ctx">Projet personnel</p><a class="btn sm ghost" href="https://fert-romain.github.io/Wiki-League-of-legends-/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-pizza-slice"></i></span><span class="tag">Développement web</span></div><h3>Formation Pizza</h3><p>J'ai créé un site vitrine pour un centre de formation de pizzaiolos, d'après une maquette imposée.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm ghost" href="https://fert-romain.github.io/Site-de-Formation-de-pizza/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-computer-mouse"></i></span><span class="tag">Développement web</span></div><h3>Clic Interactive</h3><p>J'ai créé une interface dynamique basée sur les interactions de l'utilisateur en temps réel, au clavier et à la souris.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm ghost" href="https://fert-romain.github.io/Cr-ation-d-un-site-interactif-clavier-souris/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
-                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><span class="ic"><i class="fas fa-dice"></i></span><span class="tag">Développement web</span></div><h3>Devinez le nombre</h3><p>J'ai créé un petit jeu de logique en JavaScript pour travailler les boucles et les conditions.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm ghost" href="https://fert-romain.github.io/Cr-ation-mini-jeux-devinez-le-chiffre/" target="_blank" rel="noopener">Voir le site <i class="fas fa-arrow-right"></i></a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><i class="fas fa-ticket"></i><span class="tag">Systèmes et réseaux</span></div><h3>Serveur GLPI</h3><p>J'ai mis en place et géré une solution complète de gestion de parc informatique et de helpdesk.</p><p class="ctx">Projet My-Digital-School</p><a class="btn sm alt" href="serveur%20glpi.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><i class="fas fa-network-wired"></i><span class="tag">Systèmes et réseaux</span></div><h3>Serveur PXE</h3><p>J'ai installé et configuré un serveur PXE (Preboot Execution Environment) pour déployer des systèmes par le réseau.</p><p class="ctx">Projet de Bac Pro RISC</p><a class="btn sm alt" href="Installation%20serveur%20PXE.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></article>
+                <article class="card" data-cat="infra" style="--c:#38bdf8"><div class="top2"><i class="fas fa-train-subway"></i><span class="tag">Systèmes et réseaux</span></div><h3>Rapport RATP</h3><p>J'ai écrit une documentation technique dans laquelle j'ai analysé, produit et maintenu les appareils mécaniques et électroniques du RER B.</p><p class="ctx">Alternance à la RATP</p><a class="btn sm alt" href="RATP.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><i class="fas fa-book-open"></i><span class="tag">Développement web</span></div><h3>Site Wiki LoL</h3><p>J'ai créé une base de données informative sur le jeu vidéo League of Legends, où l'on retrouve toutes les informations du jeu.</p><p class="ctx">Projet personnel</p><a class="btn sm alt" href="https://fert-romain.github.io/Wiki-League-of-legends-/" target="_blank" rel="noopener">Voir le site</a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><i class="fas fa-pizza-slice"></i><span class="tag">Développement web</span></div><h3>Formation Pizza</h3><p>J'ai créé un site vitrine pour un centre de formation de pizzaiolos, d'après une maquette imposée.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm alt" href="https://fert-romain.github.io/Site-de-Formation-de-pizza/" target="_blank" rel="noopener">Voir le site</a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><i class="fas fa-computer-mouse"></i><span class="tag">Développement web</span></div><h3>Clic Interactive</h3><p>J'ai créé une interface dynamique basée sur les interactions de l'utilisateur en temps réel, au clavier et à la souris.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm alt" href="https://fert-romain.github.io/Cr-ation-d-un-site-interactif-clavier-souris/" target="_blank" rel="noopener">Voir le site</a></article>
+                <article class="card" data-cat="web" style="--c:#a78bfa"><div class="top2"><i class="fas fa-dice"></i><span class="tag">Développement web</span></div><h3>Devinez le nombre</h3><p>J'ai créé un petit jeu de logique en JavaScript pour travailler les boucles et les conditions.</p><p class="ctx">Travail pratique de l'école</p><a class="btn sm alt" href="https://fert-romain.github.io/Cr-ation-mini-jeux-devinez-le-chiffre/" target="_blank" rel="noopener">Voir le site</a></article>
             </div>
-            <a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a>
         </div>
     </section>
+    <div class="wrap"><a class="back" href="index.html"><i class="fas fa-arrow-left"></i> Revenir à la page principale</a></div>
     </main>
-    <footer><b>romain@sisr:~$</b> © 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
+    <footer>Baie RF-01 · © 2026 — Romain Fert • Portfolio Professionnel SISR</footer>
     <script src="script.js"></script>
 </body>
 </html>

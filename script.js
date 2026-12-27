@@ -1,4 +1,4 @@
-// Portfolio Romain Fert : menu, filtres, terminal et schéma réseau animé
+// Portfolio Romain Fert : la baie serveur (menu, filtres, LED, tiroirs, titres Matrix, schéma réseau)
 {
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,31 +18,59 @@ filters.forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.card').forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f; });
 }));
 
-/* Terminal : les commandes se tapent toutes seules */
-const term = $('#term');
-if (term && !still) {
-    const lines = [...term.querySelectorAll('[data-l]')].map(l => ({ cmd: l.classList.contains('c'), text: l.dataset.l }));
-    // On réserve dès le départ la hauteur finale du terminal pour que la page ne bouge pas pendant la frappe
-    term.style.minHeight = term.offsetHeight + parseFloat(getComputedStyle(term).lineHeight) + 'px';
-    term.textContent = '';
-    let i = 0;
-    const cursor = document.createElement('span'); cursor.className = 'cur';
-    const next = () => {
-        if (i >= lines.length) { const p = document.createElement('span'); p.className = 'p'; p.textContent = '$ '; term.append(p, cursor); return; }
-        const l = lines[i++], row = document.createElement('span');
-        if (l.cmd) { const p = document.createElement('span'); p.className = 'p'; p.textContent = '$ '; term.append(p); }
-        else row.className = 'o';
-        term.append(row, cursor);
-        let k = 0;
-        const type = () => {
-            row.textContent = l.text.slice(0, ++k);
-            if (k < l.text.length) setTimeout(type, l.cmd ? 55 : 12);
-            else { term.insertBefore(document.createTextNode('\n'), cursor); setTimeout(next, l.cmd ? 350 : 500); }
-        };
-        type();
+/* LED : chacune clignote à son rythme */
+document.querySelectorAll('.led').forEach(l => { l.style.setProperty('--d', (-Math.random() * 3).toFixed(2) + 's'); l.style.setProperty('--s', (1.4 + Math.random() * 2.6).toFixed(2) + 's'); });
+
+/* Équipements de la baie : ils sortent comme un tiroir avant d'ouvrir leur section */
+document.querySelectorAll('a.u').forEach(u => u.addEventListener('click', e => {
+    if (still || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); u.classList.add('out');
+    const href = u.getAttribute('href');
+    setTimeout(() => {
+        u.classList.remove('out');
+        if (href.startsWith('#')) { const t = document.querySelector(href); if (t) t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', href); }
+        else location.href = href;
+    }, 320);
+}));
+
+/* Texte qui se déchiffre façon Matrix : symboles qui défilent, dans la couleur d'origine du titre */
+const MATRIX = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+const glyph = () => MATRIX[Math.random() * MATRIX.length | 0];
+const decrypt = el => {
+    if (still || el.dataset.busy) return;
+    el.dataset.busy = 1;
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
+    // Chaque bout de texte passe dans une enveloppe le temps de l'animation, pour colorer les symboles un par un
+    const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    const parts = nodes.map(n => { const w = document.createElement('span'); n.replaceWith(w); return [w, n, n.textContent]; });
+    const esc = ch => ch == '<' ? '&lt;' : ch == '&' ? '&amp;' : ch;
+    const isChar = ch => /\p{L}|\p{N}/u.test(ch);
+    // Les lettres apparaissent une par une, de gauche à droite. Les symboles en attente sont cyan,
+    // le prochain à se transformer brille en blanc, comme la tête d'une colonne de Matrix
+    const total = parts.reduce((n, [, , t]) => n + [...t].filter(isChar).length, 0);
+    const tick = Math.max(65, Math.min(120, 1700 / total));
+    let shown = -2;
+    const step = () => {
+        let i = 0;
+        parts.forEach(([w, , txt]) => {
+            w.innerHTML = [...txt].map(ch => {
+                if (!isChar(ch)) return esc(ch);
+                const k = i++;
+                if (k < shown) return esc(ch);
+                // La vraie lettre garde sa place (invisible) et le symbole s'affiche par-dessus : la mise en page ne bouge pas
+                return `<span class="mx${k == Math.max(shown, 0) ? ' hd' : ''}" data-g="${glyph()}">${esc(ch)}</span>`;
+            }).join('');
+        });
+        if (shown++ < total) setTimeout(step, tick);
+        else { parts.forEach(([w, n]) => w.replaceWith(n)); delete el.dataset.busy; }
     };
-    setTimeout(next, 500);
-}
+    step();
+};
+const h1 = document.querySelector('h1');
+if (h1) { decrypt(h1); h1.addEventListener('mouseenter', () => decrypt(h1)); }
+const h2Seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { h2Seen.unobserve(e.target); decrypt(e.target); } }), { threshold: .6 });
+document.querySelectorAll('h2').forEach(h => h2Seen.observe(h));
 
 /* Schéma réseau : des paquets circulent entre les équipements */
 const cv = $('#net');
@@ -84,7 +112,7 @@ if (cv) {
                 ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.3); ctx.fill();
             }
         }
-        const s = Math.max(.75, Math.min(1, W / 460));
+        const s = Math.max(.58, Math.min(1, W / 460));
         for (const n of N) {
             const [x, y] = P(n), w = (n.t.length * 7.6 + 46) * s, h = 38 * s;
             ctx.fillStyle = '#0f1722'; ctx.strokeStyle = n.id == 'fw' ? '#f472b6' : n.id == 'sw' ? '#38bdf8' : '#2f4560'; ctx.lineWidth = 1.5;
@@ -101,108 +129,5 @@ if (cv) {
     const netSeen = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf && !still) raf = requestAnimationFrame(loop); });
     netSeen.observe(cv);
     document.fonts && document.fonts.ready.then(size);
-}
-}
-
-/* ---------- Effets inspirés de React Bits ---------- */
-{
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-/* Texte qui se déchiffre façon Matrix : symboles qui défilent, dans la couleur d'origine du titre */
-const MATRIX = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
-const glyph = () => MATRIX[Math.random() * MATRIX.length | 0];
-const decrypt = el => {
-    if (still || el.dataset.busy) return;
-    el.dataset.busy = 1;
-    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.trim());
-    // Chaque bout de texte passe dans une enveloppe le temps de l'animation, pour colorer les symboles un par un
-    const nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) nodes.push(walk.currentNode);
-    const parts = nodes.map(n => { const w = document.createElement('span'); n.replaceWith(w); return [w, n, n.textContent]; });
-    const esc = ch => ch == '<' ? '&lt;' : ch == '&' ? '&amp;' : ch;
-    const isChar = ch => /\p{L}|\p{N}/u.test(ch);
-    // Les lettres apparaissent une par une, de gauche à droite. Les symboles en attente sont cyan,
-    // le prochain à se transformer brille en blanc, comme la tête d'une colonne de Matrix
-    const total = parts.reduce((n, [, , t]) => n + [...t].filter(isChar).length, 0);
-    const tick = Math.max(65, Math.min(120, 1700 / total));
-    let shown = -2;
-    const step = () => {
-        let i = 0;
-        parts.forEach(([w, , txt]) => {
-            w.innerHTML = [...txt].map(ch => {
-                if (!isChar(ch)) return esc(ch);
-                const k = i++;
-                if (k < shown) return esc(ch);
-                // La vraie lettre garde sa place (invisible) et le symbole s'affiche par-dessus : la mise en page ne bouge pas
-                return `<span class="mx${k == Math.max(shown, 0) ? ' hd' : ''}" data-g="${glyph()}">${esc(ch)}</span>`;
-            }).join('');
-        });
-        if (shown++ < total) setTimeout(step, tick);
-        else { parts.forEach(([w, n]) => w.replaceWith(n)); delete el.dataset.busy; }
-    };
-    step();
-};
-const h1 = document.querySelector('h1');
-if (h1) { decrypt(h1); h1.addEventListener('mouseenter', () => decrypt(h1)); }
-const h2Seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { h2Seen.unobserve(e.target); decrypt(e.target); } }), { threshold: .6 });
-document.querySelectorAll('h2').forEach(h => h2Seen.observe(h));
-
-/* Chiffres qui défilent (Count Up) */
-const countSeen = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; countSeen.unobserve(e.target);
-    const el = e.target, end = +el.textContent, start = end > 1000 ? end - 12 : 0, t0 = performance.now();
-    if (still || !end) return;
-    const run = now => { const k = Math.min(1, (now - t0) / 1400), v = 1 - (1 - k) ** 3; el.textContent = Math.round(start + (end - start) * v); if (k < 1) requestAnimationFrame(run); };
-    requestAnimationFrame(run);
-}), { threshold: .8 });
-document.querySelectorAll('.stats b').forEach(b => countSeen.observe(b));
-
-if (hover && !still) {
-    /* Lueur qui suit la souris (Spotlight Card) */
-    document.addEventListener('pointermove', e => {
-        const c = e.target.closest && e.target.closest('.exam,.card,.sk,.tc,.post,.stats div,.social a,.infos div');
-        if (!c) return; const r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-    });
-
-    /* Photo qui s'incline (Tilted Card) */
-    const photo = document.querySelector('.photo');
-    if (photo) {
-        photo.addEventListener('pointermove', e => {
-            const r = photo.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-            photo.style.transition = 'transform .1s'; photo.style.transform = `perspective(800px) rotateX(${-y * 14}deg) rotateY(${x * 14}deg) scale(1.03)`;
-        });
-        photo.addEventListener('pointerleave', () => { photo.style.transition = ''; photo.style.transform = ''; });
-    }
-
-    /* Boutons aimantés (Magnet) */
-    document.querySelectorAll('.btn').forEach(b => {
-        b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
-        b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
-}
-
-/* Étincelles au clic (Click Spark) */
-if (!still) {
-    const cv = document.createElement('canvas'); cv.id = 'sparks'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
-    const ctx = cv.getContext('2d'); let sparks = [], raf = 0;
-    const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-    fit(); addEventListener('resize', fit);
-    const draw = now => {
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        sparks = sparks.filter(s => now - s.t0 < 450);
-        for (const s of sparks) {
-            const k = (now - s.t0) / 450, e = k * (2 - k), d = 6 + e * 26, len = 12 * (1 - e);
-            ctx.strokeStyle = s.c; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath();
-            ctx.moveTo(s.x + Math.cos(s.a) * d, s.y + Math.sin(s.a) * d); ctx.lineTo(s.x + Math.cos(s.a) * (d + len), s.y + Math.sin(s.a) * (d + len)); ctx.stroke();
-        }
-        raf = sparks.length ? requestAnimationFrame(draw) : 0;
-    };
-    document.addEventListener('pointerdown', e => {
-        const t0 = performance.now();
-        for (let i = 0; i < 8; i++) sparks.push({ x: e.clientX, y: e.clientY, a: i / 8 * Math.PI * 2, t0, c: i % 2 ? '#38bdf8' : '#a78bfa' });
-        if (!raf) raf = requestAnimationFrame(draw);
-    });
 }
 }
